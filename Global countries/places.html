@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joylar, Pullik tajribalar va 200 ta fakt — World Academy</title>
+  <meta name="description" content="Tanlangan davlatning mashhur joylari, qiziqarli pullik yo'nalishlar va avtomatik yaratiladigan 200 ta noyob fakt." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#101827" />
+  <meta property="og:title" content="Joylar va 200 ta fakt — World Academy" />
+  <meta property="og:description" content="Har bir davlat bo'yicha mashhur joylar, pullik sayohat qo'llanmalari va 200 tadan noyob fakt." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://subtle-sunburst-ad563f.netlify.app/places.html" />
+  <meta property="og:image" content="https://subtle-sunburst-ad563f.netlify.app/assets/place-registan.jpg" />
+  <link rel="canonical" href="https://subtle-sunburst-ad563f.netlify.app/places.html" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/logo_image_BAR.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="multi-page.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "World Academy — Joylar va 200 ta fakt",
+    "url": "https://subtle-sunburst-ad563f.netlify.app/places.html"
+  }
+  </script>
+</head>
+<body>
+  <header class="wa-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"><img src="assets/logo_image_BAR.png" alt="" /></span>
+      <span class="brand-text">
+        <span class="brand-title">WORLD<span class="brand-light">ACADEMY</span></span>
+        <span class="brand-sub">GLOBAL ATLAS</span>
+      </span>
+    </a>
+    <nav class="wa-nav" id="mainNav" aria-label="Asosiy menyu">
+      <a href="index.html">Bosh sahifa</a>
+      <a href="countries.html">Davlatlar</a>
+      <a href="places.html" class="active">Joylar va 200 fakt</a>
+      <a href="add-country.html">Davlat qo'shish</a>
+      <a href="payment.html">To'lov</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">Biz haqimizda</a>
+      <a href="login.html">Kirish</a>
+    </nav>
+    <div class="wa-header-actions">
+      <a class="btn wa-btn-compact tg-btn hide-md" data-tg-bot href="https://t.me/world_academy_bot" target="_blank" rel="noopener noreferrer">Telegram Bot</a>
+      <button class="btn btn-outline wa-btn-compact" type="button" data-download-site="header"><span class="wa-btn-dl-label">Yuklab olish</span></button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menyu" aria-controls="mainNav" aria-expanded="false">≡</button>
+    </div>
+  </header>
+
+  <main class="mp-main">
+    <!-- Exciting Paid Places Section -->
+    <section id="paid-places" style="margin-bottom:2rem;">
+      <div class="mp-hero">
+        <div>
+          <div class="eyebrow">MAXSUS PULLIK JOYLAR</div>
+          <h1>Dunyoning eng <span>qiziqarli joylari</span></h1>
+          <p>Maxsus tayyorlangan suratlar, tarixiy hikoyalar, marshrutlar va real vaqt taymeri bilan eksklyuziv joylarni kashf eting.</p>
+        </div>
+        <a class="btn btn-primary" href="payment.html">To'lov sahifasiga o'tish</a>
+      </div>
+      <div class="mp-grid" id="paidPlacesGrid"></div>
+    </section>
+
+    <section class="mp-hero" id="countryHero">
+      <div>
+        <div class="eyebrow">JOYLAR VA MATNLAR</div>
+        <h2 id="pTitle" style="font-size:1.7rem;">Davlat <span>joylari va 200 fakt</span></h2>
+        <p id="pSubtitle">Istalgan davlatni tanlang va uning mashhur joylari, matni hamda 200 ta noyob faktini ko'ring.</p>
+      </div>
+      <div style="display:flex;gap:0.55rem;flex-wrap:wrap;align-items:center;">
+        <select id="pCountrySelect" aria-label="Davlat tanlash" style="background:var(--bg);border:1px solid var(--border);color:var(--text);padding:0.55rem 0.85rem;border-radius:10px;font-family:inherit;min-width:220px;"></select>
+        <a id="pPayLink" class="btn btn-outline" href="payment.html" hidden>Payme to'lov</a>
+        <a id="pBotLink" class="btn tg-btn" data-tg-bot href="https://t.me/world_academy_bot" target="_blank" rel="noopener noreferrer">Botda ochish</a>
+      </div>
+    </section>
+
+    <div class="mp-layout-with-ad">
+      <div>
+        <section id="pInfoCards" class="mp-grid" style="margin-bottom:1.25rem;"></section>
+
+        <section style="margin-bottom:1.4rem;">
+          <h2 style="margin-bottom:0.7rem;">Mashhur joylar</h2>
+          <div id="pPlacesGrid" class="mp-grid"></div>
+        </section>
+
+        <section>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+            <h2>200 ta fakt va gap</h2>
+            <span id="pFactStats" class="mp-muted" style="font-weight:700;"></span>
+          </div>
+
+          <div class="mp-toolbar">
+            <input id="pFactSearch" type="search" placeholder="200 ta fakt ichidan qidiring..." />
+            <select id="pFactCat" aria-label="Kategoriya filtri">
+              <option value="all">Barcha kategoriyalar</option>
+            </select>
+            <button id="pRegenFacts" class="btn btn-ghost wa-btn-compact" type="button">Qayta yaratish</button>
+          </div>
+
+          <div id="pFactsGrid" class="facts-grid"></div>
+          <div style="text-align:center;margin-top:1.25rem;">
+            <button id="pShowMoreFacts" class="btn btn-primary" type="button" hidden>Yana 50 tasini ko'rsatish</button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="ad-slot ad-slot-sidebar" data-ad-slot="places-sidebar" aria-label="Reklama joyi">
+        Reklama joyi (bo'sh slot)
+      </aside>
+    </div>
+
+    <div class="ad-slot ad-slot-footer" data-ad-slot="places-footer" aria-label="Reklama joyi">
+      Reklama joyi (bo'sh slot)
+    </div>
+  </main>
+
+  <footer class="mp-footer">
+    <div class="mp-footer-grid">
+      <div class="mp-footer-col">
+        <strong>World Academy</strong>
+        <p class="mp-muted">Har bir davlat uchun avtomatik 200 ta fakt va qiziqarli pullik joylar.</p>
+      </div>
+      <div class="mp-footer-col">
+        <strong>Sahifalar</strong>
+        <a href="index.html">Bosh sahifa</a>
+        <a href="countries.html">Davlatlar katalogi</a>
+        <a href="add-country.html">Yangi davlat qo'shish</a>
+      </div>
+      <div class="mp-footer-col">
+        <strong>Yordam</strong>
+        <a href="payment.html">To'lov</a>
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">Biz haqimizda</a>
+      </div>
+      <div class="mp-footer-col">
+        <strong>Bot va Yuklab olish</strong>
+        <a data-tg-bot href="https://t.me/world_academy_bot" target="_blank" rel="noopener noreferrer">Telegram bot</a>
+        <button type="button" data-download-site="footer">Saytni yuklab olish</button>
+      </div>
+    </div>
+    <div class="mp-footer-bottom">
+      <span>2026 World Academy.</span>
+      <a href="login.html">Kirish</a>
+    </div>
+  </footer>
+
+  <script src="countries.js"></script>
+  <script src="learning-data.js"></script>
+  <script src="wa-config.js"></script>
+  <script src="facts-generator.js"></script>
+  <script>
+    (function () {
+      const { esc, formatUZS, showToast } = window.WA_UTILS;
+      const paidPlacesGrid = document.getElementById("paidPlacesGrid");
+      const selectEl = document.getElementById("pCountrySelect");
+      const titleEl = document.getElementById("pTitle");
+      const subEl = document.getElementById("pSubtitle");
+      const infoCards = document.getElementById("pInfoCards");
+      const placesGrid = document.getElementById("pPlacesGrid");
+      const factsGrid = document.getElementById("pFactsGrid");
+      const factSearch = document.getElementById("pFactSearch");
+      const factCat = document.getElementById("pFactCat");
+      const factStats = document.getElementById("pFactStats");
+      const showMoreBtn = document.getElementById("pShowMoreFacts");
+      const regenBtn = document.getElementById("pRegenFacts");
+      const payLink = document.getElementById("pPayLink");
+      const botLink = document.getElementById("pBotLink");
+
+      async function renderPaidPlaces() {
+        const list = await window.WA_STORE.fetchPaidPlaces();
+        paidPlacesGrid.innerHTML = list.map((p) => {
+          const placeId = String(p.slug || p.id);
+          const unlocked = window.WA_UNLOCK.isUnlocked("place", placeId);
+          const fullGuide = window.WA_UNLOCK.PAID_PLACE_FULL_GUIDES[placeId] || null;
+          const highlights = String(p.highlights || "").split("|").map((s) => s.trim()).filter(Boolean);
+          const timerKey = `place_${placeId}`;
+          const botStart = `place_${placeId}`;
+          return `
+            <article class="paid-place-card">
+              <div class="paid-place-media">
+                <img src="${esc(p.image_path)}" alt="${esc(p.title)}" loading="lazy" />
+                <span class="paid-place-tag">${esc(p.category)}</span>
+              </div>
+              <div class="paid-place-body">
+                <div class="mp-card-head">
+                  ${unlocked ? `<span class="price-pill free">Ochilgan</span>` : `<span class="price-pill paid">${esc(formatUZS(p.price))} (Yopiq)</span>`}
+                  ${unlocked ? "" : `<span class="timer-pill" data-timer-country="${esc(timerKey)}" data-timer-mins="${Number(p.timer_minutes) || 45}">--:--</span>`}
+                </div>
+                <h3>${esc(p.title)}</h3>
+                <div class="mp-muted" style="font-size:0.8rem;">Davlat: ${esc(p.country_name)}</div>
+                <p class="mp-muted">${esc(p.summary)}</p>
+                ${unlocked && fullGuide ? `
+                  <div class="mp-notice success" style="font-size:0.8rem;display:grid;gap:0.35rem;">
+                    <div><strong>Marshrut:</strong> ${esc(fullGuide.route)}</div>
+                    <div><strong>Maslahat:</strong> ${esc(fullGuide.tips)}</div>
+                    <div><strong>Qiziqarli sir:</strong> ${esc(fullGuide.secret)}</div>
+                  </div>
+                ` : `
+                  ${highlights.length ? `<ul class="paid-place-highlights">${highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
+                  <div class="mp-notice" style="font-size:0.78rem;">To'liq marshrut va yashirin tavsiyalar to'lov tasdiqlangach ochiladi.</div>
+                `}
+                <div class="mp-card-actions">
+                  ${unlocked
+                    ? `<button type="button" class="btn btn-outline wa-btn-compact" disabled>To'liq ochilgan</button>`
+                    : `<a class="btn btn-payme wa-btn-compact" href="payment.html?place=${encodeURIComponent(placeId)}">To'lov / Ochish</a>
+                       <button type="button" class="btn btn-outline wa-btn-compact" data-unlock-place="${esc(placeId)}">ID bilan ochish</button>`}
+                  <a class="btn tg-btn wa-btn-compact" data-tg-bot data-tg-start="${esc(botStart)}" href="${esc(window.WA_CONFIG.getTelegramBotUrl(botStart))}" target="_blank" rel="noopener noreferrer">Botda</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        paidPlacesGrid.querySelectorAll("[data-unlock-place]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const code = prompt("Tasdiqlangan buyurtma ID raqamingizni kiriting (masalan: WA-XXXXXX):");
+            if (!code) return;
+            const res = await window.WA_UNLOCK.verifyOrderAndUnlock(code, "place", btn.dataset.unlockPlace);
+            if (res.ok) {
+              showToast("Joy muvaffaqiyatli ochildi!", "success");
+              renderPaidPlaces();
+            } else {
+              showToast(res.error || "Ochilish rad etildi.", "error");
+            }
+          });
+        });
+
+        window.WA_UI.bindBotLinks();
+        window.WA_TIMER.startLiveTimers();
+      }
+
+      const allCountries = window.WA_STORE.getAllCountries();
+      const params = new URLSearchParams(window.location.search);
+      const paramId = Number(params.get("country"));
+      let currentCountry =
+        allCountries.find((c) => c.id === paramId) ||
+        allCountries.find((c) => c.name === "Uzbekistan") ||
+        allCountries[0];
+
+      let allFacts = [];
+      let visibleFacts = 50;
+
+      selectEl.innerHTML = allCountries
+        .map((c) => `<option value="${c.id}">${esc(c.uzName || c.name)}${c.isPaid ? " (Pullik)" : ""}</option>`)
+        .join("");
+
+      window.WA_FACTS.CATEGORIES.forEach((cat) => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = cat;
+        factCat.appendChild(opt);
+      });
+
+      function renderCountry() {
+        if (!currentCountry) return;
+        selectEl.value = String(currentCountry.id);
+        document.title = `${currentCountry.uzName || currentCountry.name} — Joylar va 200 fakt | World Academy`;
+        titleEl.innerHTML = `${esc(currentCountry.uzName || currentCountry.name)} <span>(${esc(currentCountry.capital)})</span>`;
+        subEl.textContent = currentCountry.description;
+
+        if (currentCountry.isPaid) {
+          payLink.hidden = false;
+          payLink.href = `payment.html?country=${currentCountry.id}`;
+          payLink.textContent = `Payme (${formatUZS(currentCountry.price)})`;
+        } else {
+          payLink.hidden = true;
+        }
+
+        botLink.setAttribute("data-tg-start", `country_${currentCountry.id}`);
+        botLink.href = window.WA_CONFIG.getTelegramBotUrl(`country_${currentCountry.id}`);
+        window.WA_UI.bindBotLinks();
+
+        const priceLine = currentCountry.isPaid
+          ? `<span class="price-pill paid">Pullik: ${esc(formatUZS(currentCountry.price))}</span> <span class="timer-pill" data-timer-country="${currentCountry.id}" data-timer-mins="${currentCountry.timerMinutes || 45}">--:--</span>`
+          : `<span class="price-pill free">Bepul dars</span>`;
+
+        infoCards.innerHTML = `
+          <article class="mp-card">
+            <h3>Tarix va holat</h3>
+            <p class="mp-muted">${esc(currentCountry.history)}</p>
+            <div>${priceLine}</div>
+          </article>
+          <article class="mp-card">
+            <h3>Madaniyat va til</h3>
+            <p class="mp-muted">${esc(currentCountry.culture)}</p>
+            <div class="mp-muted" style="font-size:0.8rem;">Til: ${esc(currentCountry.lang)} | Valyuta: ${esc(currentCountry.currency)}</div>
+          </article>
+          <article class="mp-card">
+            <h3>Tabiat va geografiya</h3>
+            <p class="mp-muted">${esc(currentCountry.nature)}</p>
+            <div class="mp-muted" style="font-size:0.8rem;">Mintaqa: ${esc(currentCountry.region)} (${Number(currentCountry.lat || 0).toFixed(1)}, ${Number(currentCountry.lon || 0).toFixed(1)})</div>
+          </article>
+        `;
+
+        const knownPlaces = (typeof COUNTRY_PLACES !== "undefined" && COUNTRY_PLACES[currentCountry.name]) || [];
+        const customPlaceLines = (currentCountry.placesText || "")
+          .split(/\n|;/)
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .map((name) => ({ name, cat: "Shahar / Joy", desc: `${currentCountry.uzName || currentCountry.name}dagi mashhur joy.` }));
+
+        const mergedPlaces = customPlaceLines.length
+          ? customPlaceLines
+          : knownPlaces.length
+            ? knownPlaces
+            : [
+                { name: `${currentCountry.capital} markazi`, cat: "Shahar", desc: `${currentCountry.uzName || currentCountry.name} poytaxtining tarixiy va zamonaviy markazi.` },
+                { name: `${currentCountry.uzName || currentCountry.name} milliy muzeyi`, cat: "Meros", desc: "Tarixiy eksponatlar va madaniy meros kolleksiyasi." },
+                { name: `${currentCountry.region} tabiat bog'i`, cat: "Tabiat", desc: `${currentCountry.uzName || currentCountry.name} tabiatini ko'rish mumkin bo'lgan maskan.` }
+              ];
+
+        placesGrid.innerHTML = mergedPlaces.map((pl) => `
+          <article class="mp-card">
+            <div class="mp-card-head"><span class="badge">${esc(pl.cat || "Joy")}</span></div>
+            <h3>${esc(pl.name)}</h3>
+            <p class="mp-muted">${esc(pl.desc || "")}</p>
+          </article>
+        `).join("");
+
+        allFacts = window.WA_FACTS.ensureCountryFacts(currentCountry);
+        visibleFacts = 50;
+        renderFacts();
+        window.WA_TIMER.startLiveTimers();
+      }
+
+      function renderFacts() {
+        const isLockedCountry = Boolean(currentCountry?.isPaid) && !window.WA_UNLOCK.isUnlocked("country", currentCountry.id);
+        const q = factSearch.value.trim().toLowerCase();
+        const cat = factCat.value;
+        const filtered = allFacts.filter((f) => {
+          const okC = cat === "all" || f.category === cat;
+          const okQ = !q || f.text.toLowerCase().includes(q) || f.category.toLowerCase().includes(q);
+          return okC && okQ;
+        });
+
+        const maxAllowed = isLockedCountry ? 10 : filtered.length;
+        const slice = filtered.slice(0, Math.min(visibleFacts, maxAllowed));
+        factStats.textContent = isLockedCountry
+          ? `Namuna: ${slice.length} / ${allFacts.length} ta fakt (qolgan 190 tasi to'lovdan keyin ochiladi)`
+          : `Ko'rsatilmoqda: ${slice.length} / ${filtered.length} (jami ${allFacts.length} ta fakt)`;
+        showMoreBtn.hidden = isLockedCountry || filtered.length <= visibleFacts;
+        const remain = Math.max(0, filtered.length - visibleFacts);
+        showMoreBtn.textContent = remain >= 50 ? "Yana 50 tasini ko'rsatish" : `Yana ${remain} tasini ko'rsatish`;
+
+        if (!slice.length) {
+          factsGrid.innerHTML = `<div class="mp-notice" style="grid-column:1/-1;">So'rov bo'yicha fakt topilmadi.</div>`;
+          return;
+        }
+
+        const lockBanner = isLockedCountry ? `
+          <div class="mp-notice warn" style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <span><strong>Pullik davlat:</strong> dastlabki 10 ta fakt bepul ko'rsatilmoqda. Qolgan 190 ta faktni ochish uchun to'lov qiling.</span>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <a class="btn btn-payme wa-btn-compact" href="payment.html?country=${currentCountry.id}">Payme (${esc(formatUZS(currentCountry.price))})</a>
+              <button type="button" class="btn btn-outline wa-btn-compact" id="unlockCountryBtn">ID bilan ochish</button>
+            </div>
+          </div>
+        ` : "";
+
+        factsGrid.innerHTML = slice.map((f) => `
+          <article class="fact-card">
+            <div class="fact-card-top">
+              <span class="fact-num">#${f.id}</span>
+              <span class="fact-cat">${esc(f.category)}</span>
+            </div>
+            <p style="font-size:0.88rem;line-height:1.5;margin:0;">${esc(f.text)}</p>
+          </article>
+        `).join("") + lockBanner;
+
+        document.getElementById("unlockCountryBtn")?.addEventListener("click", async () => {
+          const code = prompt("Tasdiqlangan buyurtma ID raqamingizni kiriting:");
+          if (!code) return;
+          const res = await window.WA_UNLOCK.verifyOrderAndUnlock(code, "country", currentCountry.id);
+          if (res.ok) {
+            showToast("Barcha 200 ta fakt ochildi!", "success");
+            renderFacts();
+          } else {
+            showToast(res.error || "Ochilish rad etildi.", "error");
+          }
+        });
+      }
+
+      selectEl.addEventListener("change", () => {
+        const picked = window.WA_STORE.getCountryById(selectEl.value);
+        if (!picked) return;
+        currentCountry = picked;
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set("country", String(picked.id));
+        window.history.replaceState({}, "", nextUrl.toString());
+        renderCountry();
+      });
+
+      factSearch.addEventListener("input", () => { visibleFacts = 50; renderFacts(); });
+      factCat.addEventListener("change", () => { visibleFacts = 50; renderFacts(); });
+      showMoreBtn.addEventListener("click", () => { visibleFacts += 50; renderFacts(); });
+      regenBtn.addEventListener("click", () => {
+        if (!currentCountry) return;
+        allFacts = window.WA_FACTS.ensureCountryFacts(currentCountry, true);
+        visibleFacts = 50;
+        renderFacts();
+        showToast("200 ta fakt qayta yaratildi va saqlandi.", "success");
+      });
+
+      renderPaidPlaces();
+      renderCountry();
+    })();
+  </script>
+</body>
+</html>

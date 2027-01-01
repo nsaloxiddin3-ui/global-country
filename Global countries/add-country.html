@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yangi davlat qo'shish — World Academy</title>
+  <meta name="description" content="World Academy katalogiga yangi davlat qo'shing. Avtomatik 200 ta fakt yaratiladi." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#101827" />
+  <meta property="og:title" content="Yangi davlat qo'shish — World Academy" />
+  <meta property="og:description" content="Yangi davlat qo'shing va avtomatik 200 ta noyob fakt yarating." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://subtle-sunburst-ad563f.netlify.app/add-country.html" />
+  <meta property="og:image" content="https://subtle-sunburst-ad563f.netlify.app/assets/hero-world.jpg" />
+  <link rel="canonical" href="https://subtle-sunburst-ad563f.netlify.app/add-country.html" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/logo_image_BAR.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="multi-page.css" />
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "WebPage", "name": "World Academy — Yangi davlat qo'shish", "url": "https://subtle-sunburst-ad563f.netlify.app/add-country.html" }
+  </script>
+</head>
+<body>
+  <header class="wa-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"><img src="assets/logo_image_BAR.png" alt="" /></span>
+      <span class="brand-text">
+        <span class="brand-title">WORLD<span class="brand-light">ACADEMY</span></span>
+        <span class="brand-sub">GLOBAL ATLAS</span>
+      </span>
+    </a>
+    <nav class="wa-nav" id="mainNav" aria-label="Asosiy menyu">
+      <a href="index.html">Bosh sahifa</a>
+      <a href="countries.html">Davlatlar</a>
+      <a href="places.html">Joylar va 200 fakt</a>
+      <a href="add-country.html" class="active">Davlat qo'shish</a>
+      <a href="payment.html">To'lov</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">Biz haqimizda</a>
+      <a href="login.html">Kirish</a>
+    </nav>
+    <div class="wa-header-actions">
+      <a class="btn wa-btn-compact tg-btn hide-md" data-tg-bot href="https://t.me/world_academy_bot" target="_blank" rel="noopener noreferrer">Telegram Bot</a>
+      <button class="btn btn-outline wa-btn-compact" type="button" data-download-site="header"><span class="wa-btn-dl-label">Yuklab olish</span></button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menyu" aria-controls="mainNav" aria-expanded="false">≡</button>
+    </div>
+  </header>
+
+  <main class="mp-main">
+    <section class="mp-hero">
+      <div>
+        <div class="eyebrow">YANGI DAVLAT QO'SHISH</div>
+        <h1>Katalogga <span>yangi davlat</span> kiriting</h1>
+        <p>Qo'shilgan davlat darhol katalogga, <code>places.html</code> sahifasiga tushadi va u uchun 200 ta noyob fakt yaratiladi.</p>
+      </div>
+      <a class="btn btn-outline" href="countries.html">Katalogga qaytish</a>
+    </section>
+
+    <div class="mp-layout-with-ad">
+      <section class="mp-form-card">
+        <form id="addCountryForm" class="mp-form-grid">
+          <label class="mp-field">Davlat nomi (O'zbekcha) *<input name="uzName" required placeholder="Masalan: Malta" /></label>
+          <label class="mp-field">Davlat nomi (Inglizcha) *<input name="name" required placeholder="Masalan: Malta" /></label>
+          <label class="mp-field">ISO kodi (2 harf) *<input name="iso" maxlength="2" required placeholder="MT, UZ, JP" /></label>
+          <label class="mp-field">Poytaxt *<input name="capital" required placeholder="Poytaxt shahri" /></label>
+          <label class="mp-field">Mintaqa *
+            <select name="region" required>
+              <option value="Osiyo">Osiyo</option>
+              <option value="Yevropa">Yevropa</option>
+              <option value="Afrika">Afrika</option>
+              <option value="Shimoliy Amerika">Shimoliy Amerika</option>
+              <option value="Janubiy Amerika">Janubiy Amerika</option>
+              <option value="Okeaniya">Okeaniya</option>
+            </select>
+          </label>
+          <label class="mp-field">Til *<input name="lang" required placeholder="Asosiy til" /></label>
+          <label class="mp-field">Valyuta kodi *<input name="currency" maxlength="6" required placeholder="EUR, USD, UZS" /></label>
+          <label class="mp-field">Tarif turi
+            <select name="isPaid" id="acIsPaid"><option value="0">Bepul</option><option value="1">Pullik (UZS + Taymer)</option></select>
+          </label>
+          <label class="mp-field" id="acPriceWrap" hidden>Narxi (UZS)<input name="price" type="number" min="1000" step="1000" value="10000" /></label>
+          <label class="mp-field" id="acTimerWrap" hidden>Taymer (daqiqa)<input name="timerMinutes" type="number" min="1" max="10080" value="45" /></label>
+          <label class="mp-field">Kenglik (lat)<input name="lat" type="number" step="0.1" value="35.9" /></label>
+          <label class="mp-field">Uzunlik (lon)<input name="lon" type="number" step="0.1" value="14.5" /></label>
+          <label class="mp-field full">Qisqa tavsif *<textarea name="description" required placeholder="Davlat haqida asosiy ma'lumot..."></textarea></label>
+          <label class="mp-field full">Mashhur joylar (har biri yangi qatorda)<textarea name="placesText" placeholder="Valletta&#10;Mdina qadimiy shahri&#10;Moviy laguna"></textarea></label>
+          <div class="mp-field full" style="flex-direction:row;gap:0.75rem;flex-wrap:wrap;">
+            <button class="btn btn-primary" type="submit">Saqlash va 200 fakt yaratish</button>
+            <a class="btn btn-outline" href="places.html">Joylar va 200 fakt</a>
+          </div>
+        </form>
+        <div id="acStatus" style="margin-top:1rem;"></div>
+      </section>
+      <aside class="ad-slot ad-slot-sidebar" data-ad-slot="add-country-sidebar" aria-label="Reklama joyi">Reklama joyi (bo'sh slot)</aside>
+    </div>
+    <div class="ad-slot ad-slot-footer" data-ad-slot="add-country-footer" aria-label="Reklama joyi">Reklama joyi (bo'sh slot)</div>
+  </main>
+
+  <footer class="mp-footer">
+    <div class="mp-footer-grid">
+      <div class="mp-footer-col"><strong>World Academy</strong><p class="mp-muted">Yangi davlat qo'shish va 200 fakt generatori.</p></div>
+      <div class="mp-footer-col"><strong>Sahifalar</strong><a href="index.html">Bosh sahifa</a><a href="countries.html">Davlatlar</a><a href="places.html">Joylar va 200 fakt</a></div>
+      <div class="mp-footer-col"><strong>Yordam</strong><a href="payment.html">To'lov</a><a href="faq.html">FAQ</a><a href="about.html">Biz haqimizda</a></div>
+      <div class="mp-footer-col"><strong>Bot</strong><a data-tg-bot href="https://t.me/world_academy_bot" target="_blank" rel="noopener noreferrer">Telegram bot</a><button type="button" data-download-site="footer">Saytni yuklab olish</button></div>
+    </div>
+    <div class="mp-footer-bottom"><span>2026 World Academy.</span><a href="login.html">Kirish</a></div>
+  </footer>
+
+  <script src="countries.js"></script>
+  <script src="wa-config.js"></script>
+  <script src="facts-generator.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById("addCountryForm");
+      const isPaidSel = document.getElementById("acIsPaid");
+      const priceWrap = document.getElementById("acPriceWrap");
+      const timerWrap = document.getElementById("acTimerWrap");
+      const statusBox = document.getElementById("acStatus");
+      const { esc, showToast } = window.WA_UTILS;
+
+      isPaidSel.addEventListener("change", () => {
+        const paid = isPaidSel.value === "1";
+        priceWrap.hidden = !paid;
+        timerWrap.hidden = !paid;
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = Object.fromEntries(new FormData(form).entries());
+        const iso = String(fd.iso || "").trim().toUpperCase();
+        if (!/^[A-Z]{2}$/.test(iso)) {
+          statusBox.innerHTML = `<div class="mp-notice danger">ISO kodi aniq 2 ta lotin harfidan iborat bo'lsin.</div>`;
+          return;
+        }
+        const created = window.WA_STORE.addCountry({
+          name: fd.name, uzName: fd.uzName, iso, capital: fd.capital, region: fd.region,
+          lang: fd.lang, currency: fd.currency, lat: Number(fd.lat) || 0, lon: Number(fd.lon) || 0,
+          description: fd.description, placesText: fd.placesText, isPaid: fd.isPaid === "1",
+          price: Number(fd.price) || 10000, timerMinutes: Number(fd.timerMinutes) || 45
+        });
+        statusBox.innerHTML = `<div class="mp-notice success"><strong>${esc(created.uzName)}</strong> qo'shildi va 200 ta fakt yaratildi. <a href="places.html?country=${created.id}" style="text-decoration:underline;">Ochish</a></div>`;
+        showToast(`${created.uzName} qo'shildi.`, "success");
+        form.reset();
+        priceWrap.hidden = true;
+        timerWrap.hidden = true;
+      });
+    })();
+  </script>
+</body>
+</html>

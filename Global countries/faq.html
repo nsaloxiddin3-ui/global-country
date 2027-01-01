@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savol-javoblar (FAQ) — World Academy</title>
+  <meta name="description" content="World Academy bo'yicha ko'p beriladigan savollar: bepul va pullik davlatlar, pullik joylar, 200 fakt, Payme to'lov, promo kod va Telegram bot." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#101827" />
+  <meta property="og:title" content="FAQ va Yordam — World Academy" />
+  <meta property="og:description" content="World Academy platformasi bo'yicha barcha asosiy savol-javoblar." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://subtle-sunburst-ad563f.netlify.app/faq.html" />
+  <meta property="og:image" content="https://subtle-sunburst-ad563f.netlify.app/assets/hero-world.jpg" />
+  <link rel="canonical" href="https://subtle-sunburst-ad563f.netlify.app/faq.html" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/logo_image_BAR.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="multi-page.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Har bir davlat uchun 200 ta fakt qanday yaratiladi?", "acceptedAnswer": { "@type": "Answer", "text": "Tizim har bir davlat uchun avtomatik 200 ta noyob fakt yaratib localStorage ga saqlaydi." } },
+      { "@type": "Question", "name": "To'lov xavfsizligi qanday ta'minlanadi?", "acceptedAnswer": { "@type": "Answer", "text": "Xom karta raqami va CVV hech qachon saqlanmaydi. Karta faqat 8600 **** **** 1234 ko'rinishida maskalanadi." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="wa-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"><img src="assets/logo_image_BAR.png" alt="" /></span>
+      <span class="brand-text">
+        <span class="brand-title">WORLD<span class="brand-light">ACADEMY</span></span>
+        <span class="brand-sub">GLOBAL ATLAS</span>
+      </span>
+    </a>
+    <nav class="wa-nav" id="mainNav" aria-label="Asosiy menyu">
+      <a href="index.html">Bosh sahifa</a>
+      <a href="countries.html">Davlatlar</a>
+      <a href="places.html">Joylar va 200 fakt</a>
+      <a href="add-country.html">Davlat qo'shish</a>
+      <a href="payment.html">To'lov</a>
+      <a href="faq.html" class="active">FAQ</a>
+      <a href="about.html">Biz haqimizda</a>
+      <a href="login.html">Kirish</a>
+    </nav>
+    <div class="wa-header-actions">
+      <a class="btn wa-btn-compact tg-btn hide-md" data-tg-bot href="https://t.me/world_academy_bot" target="_blank" rel="noopener noreferrer">Telegram Bot</a>
+      <button class="btn btn-outline wa-btn-compact" type="button" data-download-site="header"><span class="wa-btn-dl-label">Yuklab olish</span></button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menyu" aria-controls="mainNav" aria-expanded="false">≡</button>
+    </div>
+  </header>
+
+  <main class="mp-main">
+    <section class="mp-hero">
+      <div>
+        <div class="eyebrow">YORDAM MARKAZI</div>
+        <h1>Ko'p beriladigan <span>savollar</span></h1>
+        <p>World Academy, pullik joylar, promo kodlar, 200 ta fakt, Payme va Telegram botdan foydalanish bo'yicha javoblar.</p>
+      </div>
+      <a class="btn tg-btn" data-tg-bot href="https://t.me/world_academy_bot" target="_blank" rel="noopener noreferrer">Botda yordam olish</a>
+    </section>
+
+    <div class="mp-layout-with-ad">
+      <section class="faq-list">
+        <details class="faq-item" open>
+          <summary>Har bir davlat uchun 200 ta fakt qanday ishlaydi?</summary>
+          <p><code>places.html</code> sahifasida istalgan davlat ochilganda 10 ta kategoriya bo'yicha 200 ta noyob fakt avtomatik yaratilib <code>localStorage</code> ga saqlanadi.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Pullik joylar nima va qanday ochiladi?</summary>
+          <p><code>places.html#paid-places</code> bo'limida maxsus suratlar, marshrutlar va tarixiy ma'lumotlarga ega pullik joylar mavjud. Istalgan joyni tanlab <code>payment.html</code> orqali buyurtma berishingiz mumkin.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Admin panelga qanday kiriladi?</summary>
+          <p>Admin panelga faqat <code>login.html</code> (yoki <code>admin.html</code>) orqali login va parol bilan kirish mumkin. Admin boshqa adminlar, promo kodlar, pullik joylar va buyurtmalarni boshqara oladi.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Promo kod qanday ishlaydi?</summary>
+          <p>To'lov sahifasida "Promo kod" maydoniga o'zingizdagi kodni kiriting va tekshirish tugmasini bosing. Kod SQLite bazasi orqali tekshiriladi va chegirma avtomatik hisoblanadi.</p>
+        </details>
+        <details class="faq-item">
+          <summary>World Teacher nima?</summary>
+          <p>World Teacher — fan, til, geografiya, tarix va yozuv bo'yicha savollarga javob beruvchi interaktiv o'quv yordamchisi.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Telegram bot qanday ishlatiladi?</summary>
+          <p><code>@world_academy_bot</code> ga <code>/start</code> bosing yoki shunchaki davlat nomini yozing (masalan: Turkiya, Yaponiya). Bot sizga ma'lumot, narx va saytdagi havolani yuboradi.</p>
+        </details>
+        <details class="faq-item">
+          <summary>To'lov xavfsizmi?</summary>
+          <p>Ha. Xom karta raqami va CVV hech qachon saqlanmaydi. Karta faqat <code>8600 **** **** 1234</code> ko'rinishida maskalanib yuboriladi. Haqiqiy bank yechimi uchun rasmiy <code>PAYME_MERCHANT_ID</code> ni <code>.env</code> yoki Netlify env ga kiritish kifoya.</p>
+        </details>
+      </section>
+      <aside class="ad-slot ad-slot-sidebar" data-ad-slot="faq-sidebar" aria-label="Reklama joyi">Reklama joyi (bo'sh slot)</aside>
+    </div>
+    <div class="ad-slot ad-slot-footer" data-ad-slot="faq-footer" aria-label="Reklama joyi">Reklama joyi (bo'sh slot)</div>
+  </main>
+
+  <footer class="mp-footer">
+    <div class="mp-footer-grid">
+      <div class="mp-footer-col"><strong>World Academy</strong><p class="mp-muted">Savol-javoblar va yordam.</p></div>
+      <div class="mp-footer-col"><strong>Sahifalar</strong><a href="index.html">Bosh sahifa</a><a href="countries.html">Davlatlar</a><a href="places.html">Joylar va 200 fakt</a></div>
+      <div class="mp-footer-col"><strong>Aloqa</strong><a href="about.html">Biz haqimizda</a><a href="payment.html">To'lov</a><a href="login.html">Kirish</a></div>
+      <div class="mp-footer-col"><strong>Bot</strong><a data-tg-bot href="https://t.me/world_academy_bot" target="_blank" rel="noopener noreferrer">Telegram bot</a><button type="button" data-download-site="footer">Saytni yuklab olish</button></div>
+    </div>
+    <div class="mp-footer-bottom"><span>2026 World Academy.</span><a href="login.html">Kirish</a></div>
+  </footer>
+
+  <script src="countries.js"></script>
+  <script src="wa-config.js"></script>
+</body>
+</html>

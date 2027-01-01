@@ -1,0 +1,20 @@
+{
+  "name": "world-academy-global-countries",
+  "version": "3.0.0",
+  "description": "World Academy — 108 Davlat, Pullik Joylar, 200 Fakt, SQLite va World Teacher platformasi",
+  "main": "backend/server.py",
+  "scripts": {
+    "start": "node server.js",
+    "py": "python backend/server.py",
+    "bot": "node bot.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "telegraf": "^4.16.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

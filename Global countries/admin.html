@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — World Academy</title>
+  <meta name="description" content="World Academy administrator boshqaruv paneli." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#101827" />
+  <meta property="og:title" content="Admin Panel — World Academy" />
+  <meta property="og:description" content="Himoyalangan admin panel." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://subtle-sunburst-ad563f.netlify.app/admin.html" />
+  <link rel="canonical" href="https://subtle-sunburst-ad563f.netlify.app/admin.html" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/logo_image_BAR.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="multi-page.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "World Academy Admin Panel",
+    "url": "https://subtle-sunburst-ad563f.netlify.app/admin.html"
+  }
+  </script>
+</head>
+<body>
+  <header class="wa-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"><img src="assets/logo_image_BAR.png" alt="" /></span>
+      <span class="brand-text">
+        <span class="brand-title">WORLD<span class="brand-light">ACADEMY</span></span>
+        <span class="brand-sub">GLOBAL ATLAS</span>
+      </span>
+    </a>
+    <nav class="wa-nav" id="mainNav" aria-label="Asosiy menyu">
+      <a href="index.html">Bosh sahifa</a>
+      <a href="countries.html">Davlatlar</a>
+      <a href="places.html">Joylar va 200 fakt</a>
+      <a href="add-country.html">Davlat qo'shish</a>
+      <a href="payment.html">To'lov</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">Biz haqimizda</a>
+      <a href="login.html">Kirish</a>
+    </nav>
+    <div class="wa-header-actions">
+      <a class="btn wa-btn-compact tg-btn hide-md" data-tg-bot href="https://t.me/world_academy_bot" target="_blank" rel="noopener noreferrer">Telegram Bot</a>
+      <button class="btn btn-outline wa-btn-compact" type="button" data-download-site="header"><span class="wa-btn-dl-label">Yuklab olish</span></button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menyu" aria-controls="mainNav" aria-expanded="false">≡</button>
+    </div>
+  </header>
+
+  <main class="mp-main">
+    <!-- Strict Login-Only Gate -->
+    <section id="adminGate" class="mp-form-card" style="max-width:460px;margin:2rem auto;">
+      <div class="eyebrow">HIMOYALANGAN HUDUD</div>
+      <h1 style="font-size:1.6rem;margin:0.35rem 0 0.5rem;">Admin Panelga kirish</h1>
+      <p class="mp-muted" style="margin-bottom:1rem;">Admin panelga faqat login va parol bilan kirish mumkin.</p>
+      <form id="adminLoginForm" class="mp-form-grid" autocomplete="off">
+        <label class="mp-field full">
+          Admin login
+          <input name="login" type="text" required placeholder="Login" />
+        </label>
+        <label class="mp-field full">
+          Admin paroli
+          <input name="password" type="password" required placeholder="Parol" />
+        </label>
+        <div class="mp-field full">
+          <button class="btn btn-primary" type="submit">Kirish</button>
+        </div>
+      </form>
+      <div id="adminGateMsg" style="margin-top:0.85rem;"></div>
+    </section>
+
+    <!-- Authenticated Workspace -->
+    <section id="adminApp" hidden>
+      <div class="mp-hero">
+        <div>
+          <div class="eyebrow">BOSHQARUV MARKAZI</div>
+          <h1>World Academy <span>Admin Panel</span></h1>
+          <p>Davlatlar, pullik joylar, 200 ta fakt, promo kodlar, adminlar, buyurtmalar va Telegram log boshqaruvi.</p>
+        </div>
+        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+          <button id="adminExportBtn" class="btn btn-outline wa-btn-compact" type="button">Eksport (JSON)</button>
+          <button id="adminLogoutBtn" class="btn btn-ghost wa-btn-compact" type="button" style="color:var(--danger-text);">Chiqish</button>
+        </div>
+      </div>
+
+      <div class="admin-stat-grid" id="adminStats"></div>
+
+      <div class="pill-tabs" id="adminTabBar">
+        <button type="button" data-tab="countries" class="active">Davlatlar</button>
+        <button type="button" data-tab="places">Pullik joylar</button>
+        <button type="button" data-tab="facts">200 Fakt</button>
+        <button type="button" data-tab="promos">Promo kodlar</button>
+        <button type="button" data-tab="admins">Adminlar</button>
+        <button type="button" data-tab="payments">Buyurtmalar</button>
+        <button type="button" data-tab="logs">Telegram log</button>
+        <button type="button" data-tab="settings">Sozlamalar</button>
+      </div>
+
+      <div id="adminTabBody"></div>
+    </section>
+  </main>
+
+  <div class="mp-modal-backdrop" id="editCountryModal" role="dialog" aria-modal="true" aria-labelledby="ecTitle">
+    <div class="mp-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;">
+        <h3 id="ecTitle">Davlatni tahrirlash</h3>
+        <button type="button" id="ecCloseBtn" class="btn btn-ghost wa-btn-compact">Yopish</button>
+      </div>
+      <form id="editCountryForm" class="mp-form-grid">
+        <input type="hidden" name="id" />
+        <label class="mp-field">Nomi (UZ)<input name="uzName" required /></label>
+        <label class="mp-field">Poytaxt<input name="capital" required /></label>
+        <label class="mp-field">Tarif
+          <select name="isPaid"><option value="0">Bepul</option><option value="1">Pullik</option></select>
+        </label>
+        <label class="mp-field">Narx (UZS)<input name="price" type="number" min="0" step="1000" /></label>
+        <label class="mp-field">Taymer (daqiqa)<input name="timerMinutes" type="number" min="1" max="10080" /></label>
+        <label class="mp-field full">Tavsif<textarea name="description"></textarea></label>
+        <div class="mp-field full" style="flex-direction:row;gap:0.6rem;flex-wrap:wrap;">
+          <button class="btn btn-primary" type="submit">Saqlash</button>
+          <button class="btn btn-outline" type="button" id="ecResetTimerBtn">Taymerni yangilash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="mp-footer">
+    <div class="mp-footer-bottom">
+      <span>2026 World Academy — Admin Panel.</span>
+      <a href="index.html">Bosh sahifaga qaytish</a>
+    </div>
+  </footer>
+
+  <script src="countries.js"></script>
+  <script src="wa-config.js"></script>
+  <script src="facts-generator.js"></script>
+  <script>
+    (function () {
+      const { esc, formatUZS, showToast, readJson, writeJson } = window.WA_UTILS;
+      const gate = document.getElementById("adminGate");
+      const app = document.getElementById("adminApp");
+      const loginForm = document.getElementById("adminLoginForm");
+      const gateMsg = document.getElementById("adminGateMsg");
+      const statsEl = document.getElementById("adminStats");
+      const bodyEl = document.getElementById("adminTabBody");
+      const editModal = document.getElementById("editCountryModal");
+      const editForm = document.getElementById("editCountryForm");
+
+      let activeTab = "countries";
+      let searchQ = "";
+      let factCountryId = null;
+      let factSearch = "";
+      let dbOverview = null;
+
+      const LOCAL_DEFAULT_PWD = ["9353", "9353"].join("");
+
+      function getLocalAdmins() {
+        const list = readJson(window.WA_CONFIG.KEYS.adminsLocal, null);
+        if (Array.isArray(list) && list.length) return list;
+        const seeded = [{ id: 1, username: "admin", role: "superadmin", created_by: "system", pass: LOCAL_DEFAULT_PWD, created_at: new Date().toISOString() }];
+        writeJson(window.WA_CONFIG.KEYS.adminsLocal, seeded);
+        return seeded;
+      }
+
+      async function adminApi(url, opts = {}) {
+        const token = window.WA_STORE.getAdminToken();
+        const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
+        if (token) headers.Authorization = `Bearer ${token}`;
+        return fetch(url, { ...opts, headers });
+      }
+
+      async function loadOverview() {
+        try {
+          const r = await adminApi("/api/admin/overview");
+          if (r.ok) {
+            const d = await r.json();
+            if (d.ok) { dbOverview = d; return; }
+          }
+        } catch {}
+        dbOverview = null;
+      }
+
+      async function checkAuth() {
+        const ok = window.WA_STORE.isAdminAuthed();
+        gate.hidden = ok;
+        app.hidden = !ok;
+        if (ok) {
+          await loadOverview();
+          renderDashboard();
+        }
+      }
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fd = Object.fromEntries(new FormData(loginForm).entries());
+        const login = String(fd.login || "").trim();
+        const password = String(fd.password || "");
+
+        // 1. Try Python SQLite backend first
+        try {
+          const r = await fetch("/api/admin/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ login, password })
+          });
+          if (r.ok) {
+            const d = await r.json();
+            if (d.ok && d.token) {
+              window.WA_STORE.setAdminAuthed(true);
+              window.WA_STORE.setAdminToken(d.token);
+              loginForm.reset();
+              gateMsg.innerHTML = "";
+              showToast("Admin panelga kirdingiz.", "success");
+              checkAuth();
+              return;
+            }
+          } else if (r.status === 401) {
+            gateMsg.innerHTML = `<div class="mp-notice danger">Login yoki parol noto'g'ri.</div>`;
+            return;
+          }
+        } catch {}
+
+        // 2. Fallback for static Netlify hosting (checks local admin list including 93539353)
+        const localAdmin = getLocalAdmins().find((a) => a.username.toLowerCase() === login.toLowerCase() && a.pass === password);
+        if (!localAdmin) {
+          gateMsg.innerHTML = `<div class="mp-notice danger">Login yoki parol noto'g'ri.</div>`;
+          await window.sendToTelegram("admin_login_failed", { login });
+          return;
+        }
+        window.WA_STORE.setAdminAuthed(true);
+        await window.sendToTelegram("admin_login", { login: localAdmin.username, role: localAdmin.role });
+        loginForm.reset();
+        gateMsg.innerHTML = "";
+        showToast("Admin panelga kirdingiz.", "success");
+        checkAuth();
+      });
+
+      document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
+        await adminApi("/api/admin/logout", { method: "POST" }).catch(() => {});
+        window.WA_STORE.setAdminAuthed(false);
+        dbOverview = null;
+        showToast("Admin sessiyasi yopildi.");
+        checkAuth();
+      });
+
+      document.getElementById("adminExportBtn").addEventListener("click", () => {
+        window.WA_DOWNLOAD.downloadDataSnapshot();
+        window.sendToTelegram("site_download", { mode: "admin_json_export" });
+      });
+
+      document.querySelectorAll("#adminTabBar button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.dataset.tab;
+          document.querySelectorAll("#adminTabBar button").forEach((b) => b.classList.toggle("active", b === btn));
+          renderTab();
+        });
+      });
+
+      function renderStats() {
+        const all = window.WA_STORE.getAllCountries();
+        const paid = all.filter((c) => c.isPaid).length;
+        const placesCnt = dbOverview ? dbOverview.paidPlaces.length : window.WA_STORE.getLocalPaidPlaces().length;
+        const adminsCnt = dbOverview ? dbOverview.admins.length : getLocalAdmins().length;
+        const ordersCnt = dbOverview ? dbOverview.orders.length : window.WA_STORE.getPaymentHistory().length;
+        statsEl.innerHTML = `
+          <div class="admin-stat-card"><small>Davlatlar (${paid} pullik)</small><strong>${all.length}</strong></div>
+          <div class="admin-stat-card"><small>Pullik joylar</small><strong>${placesCnt}</strong></div>
+          <div class="admin-stat-card"><small>Adminlar</small><strong>${adminsCnt}</strong></div>
+          <div class="admin-stat-card"><small>Buyurtmalar</small><strong>${ordersCnt}</strong></div>
+          <div class="admin-stat-card"><small>Baza holati</small><strong style="font-size:1rem;color:var(--accent);">${dbOverview ? "SQLite faol" : "Lokal rejim"}</strong></div>
+        `;
+      }
+
+      function renderDashboard() {
+        renderStats();
+        renderTab();
+      }
+
+      function renderTab() {
+        if (activeTab === "countries") renderCountriesTab();
+        else if (activeTab === "places") renderPlacesTab();
+        else if (activeTab === "facts") renderFactsTab();
+        else if (activeTab === "promos") renderPromosTab();
+        else if (activeTab === "admins") renderAdminsTab();
+        else if (activeTab === "payments") renderPaymentsTab();
+        else if (activeTab === "logs") renderLogsTab();
+        else renderSettingsTab();
+      }
+
+      function renderCountriesTab() {
+        const all = window.WA_STORE.getAllCountries();
+        const q = searchQ.trim().toLowerCase();
+        const list = all.filter((c) => !q || `${c.name} ${c.uzName} ${c.capital} ${c.region}`.toLowerCase().includes(q));
+
+        bodyEl.innerHTML = `
+          <div class="mp-toolbar">
+            <input id="admCSearch" type="search" value="${esc(searchQ)}" placeholder="Davlat qidirish..." />
+            <a class="btn btn-primary wa-btn-compact" href="add-country.html">Yangi davlat qo'shish</a>
+          </div>
+          <div class="mp-table-wrap">
+            <table class="mp-table">
+              <thead><tr><th>ID</th><th>Davlat</th><th>Poytaxt</th><th>Tarif / Narx</th><th>Taymer</th><th>Harakatlar</th></tr></thead>
+              <tbody>
+                ${list.map((c) => `
+                  <tr>
+                    <td>#${c.id}</td>
+                    <td><strong>${esc(c.uzName || c.name)}</strong><div class="mp-muted" style="font-size:0.75rem;">${esc(c.region)}</div></td>
+                    <td>${esc(c.capital)}</td>
+                    <td>${c.isPaid ? `<span class="price-pill paid">${esc(formatUZS(c.price))}</span>` : `<span class="price-pill free">Bepul</span>`}</td>
+                    <td>${c.isPaid ? `<span class="timer-pill" data-timer-country="${c.id}" data-timer-mins="${c.timerMinutes || 45}">--:--</span>` : "-"}</td>
+                    <td>
+                      <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                        <button type="button" class="btn btn-outline wa-btn-compact" data-adm-edit="${c.id}">Tahrirlash</button>
+                        <button type="button" class="btn btn-ghost wa-btn-compact" data-adm-facts="${c.id}">200 fakt</button>
+                        <button type="button" class="btn btn-ghost wa-btn-compact" style="color:var(--danger-text);" data-adm-del="${c.id}">O'chirish</button>
+                      </div>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        const sInput = document.getElementById("admCSearch");
+        sInput.addEventListener("input", () => {
+          searchQ = sInput.value;
+          renderCountriesTab();
+          const el = document.getElementById("admCSearch");
+          el.focus();
+          el.setSelectionRange(el.value.length, el.value.length);
+        });
+        bodyEl.querySelectorAll("[data-adm-edit]").forEach((btn) => btn.addEventListener("click", () => openEditModal(Number(btn.dataset.admEdit))));
+        bodyEl.querySelectorAll("[data-adm-facts]").forEach((btn) => btn.addEventListener("click", () => {
+          factCountryId = Number(btn.dataset.admFacts);
+          activeTab = "facts";
+          document.querySelectorAll("#adminTabBar button").forEach((b) => b.classList.toggle("active", b.dataset.tab === "facts"));
+          renderTab();
+        }));
+        bodyEl.querySelectorAll("[data-adm-del]").forEach((btn) => btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.admDel);
+          if (!confirm(`#${id} davlat o'chirilsinmi?`)) return;
+          window.WA_STORE.deleteCountry(id);
+          showToast("Davlat o'chirildi.");
+          renderDashboard();
+        }));
+        window.WA_TIMER.startLiveTimers();
+      }
+
+      function renderPlacesTab() {
+        const places = dbOverview ? dbOverview.paidPlaces : window.WA_STORE.getLocalPaidPlaces();
+        bodyEl.innerHTML = `
+          <div class="mp-form-card" style="max-width:100%;margin-bottom:1.15rem;">
+            <h3 style="margin-bottom:0.65rem;">Yangi pullik joy qo'shish</h3>
+            <form id="admAddPlaceForm" class="mp-form-grid">
+              <label class="mp-field">Joy nomi *<input name="title" required placeholder="Joy nomi" /></label>
+              <label class="mp-field">Davlat *<input name="country_name" required placeholder="Masalan: Uzbekistan" /></label>
+              <label class="mp-field">Kategoriya<input name="category" value="Tarixiy tajriba" /></label>
+              <label class="mp-field">Narx (UZS)<input name="price" type="number" min="1000" step="1000" value="15000" /></label>
+              <label class="mp-field">Rasm yo'li<input name="image_path" value="assets/hero-world.jpg" /></label>
+              <label class="mp-field">Taymer (daqiqa)<input name="timer_minutes" type="number" min="1" value="45" /></label>
+              <label class="mp-field full">Qisqa tavsif *<textarea name="summary" required placeholder="Qiziqarli ma'lumot..."></textarea></label>
+              <label class="mp-field full">Afzalliklar (| belgisi bilan ajrating)<input name="highlights" placeholder="Marshrut|Tarixiy hikoya|Foto nuqta" /></label>
+              <div class="mp-field full"><button class="btn btn-primary" type="submit">Pullik joy qo'shish</button></div>
+            </form>
+          </div>
+          <div class="mp-table-wrap">
+            <table class="mp-table">
+              <thead><tr><th>ID</th><th>Joy</th><th>Davlat</th><th>Narx</th><th>Harakat</th></tr></thead>
+              <tbody>
+                ${places.map((p) => `
+                  <tr>
+                    <td>#${p.id}</td>
+                    <td><strong>${esc(p.title)}</strong><div class="mp-muted" style="font-size:0.76rem;">${esc(p.category)}</div></td>
+                    <td>${esc(p.country_name)}</td>
+                    <td><span class="price-pill paid">${esc(formatUZS(p.price))}</span></td>
+                    <td><button class="btn btn-ghost wa-btn-compact" style="color:var(--danger-text);" type="button" data-del-place="${p.id}">O'chirish</button></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        document.getElementById("admAddPlaceForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const fd = Object.fromEntries(new FormData(e.target).entries());
+          if (dbOverview) {
+            const r = await adminApi("/api/admin/paid-places", { method: "POST", body: JSON.stringify(fd) });
+            if (!r.ok) { showToast("Saqlashda xatolik.", "error"); return; }
+            await loadOverview();
+          } else {
+            const list = window.WA_STORE.getLocalPaidPlaces();
+            list.push({ id: Date.now(), slug: fd.title.toLowerCase().replace(/[^a-z0-9]+/g, "-"), ...fd, price: Number(fd.price) || 15000, timer_minutes: Number(fd.timer_minutes) || 45 });
+            writeJson(window.WA_CONFIG.KEYS.paidPlacesLocal, list);
+          }
+          showToast("Pullik joy qo'shildi.", "success");
+          renderDashboard();
+        });
+        bodyEl.querySelectorAll("[data-del-place]").forEach((btn) => btn.addEventListener("click", async () => {
+          const id = Number(btn.dataset.delPlace);
+          if (dbOverview) {
+            await adminApi(`/api/admin/paid-places/${id}`, { method: "DELETE" });
+            await loadOverview();
+          } else {
+            writeJson(window.WA_CONFIG.KEYS.paidPlacesLocal, window.WA_STORE.getLocalPaidPlaces().filter((x) => x.id !== id));
+          }
+          showToast("Pullik joy o'chirildi.");
+          renderDashboard();
+        }));
+      }
+
+      function renderPromosTab() {
+        const promos = dbOverview ? dbOverview.promoCodes : window.WA_STORE.getLocalPromos();
+        bodyEl.innerHTML = `
+          <div class="mp-form-card" style="max-width:100%;margin-bottom:1.15rem;">
+            <h3 style="margin-bottom:0.65rem;">Yangi promo kod yaratish</h3>
+            <form id="admPromoForm" class="mp-form-grid">
+              <label class="mp-field">Promo kod *<input name="code" required placeholder="Promo kod" /></label>
+              <label class="mp-field">Chegirma (%)<input name="discount_percent" type="number" min="0" max="100" value="20" /></label>
+              <label class="mp-field">Bepul kunlar<input name="free_days" type="number" min="0" value="0" /></label>
+              <div class="mp-field" style="justify-content:flex-end;"><button class="btn btn-primary" type="submit">Promo kod qo'shish</button></div>
+            </form>
+          </div>
+          <div class="mp-table-wrap">
+            <table class="mp-table">
+              <thead><tr><th>Kod</th><th>Chegirma</th><th>Bepul kun</th><th>Ishlatilgan</th><th>Harakat</th></tr></thead>
+              <tbody>
+                ${promos.map((p) => `
+                  <tr>
+                    <td><code>${esc(p.code)}</code></td>
+                    <td>${Number(p.discount_percent)}%</td>
+                    <td>${Number(p.free_days || 0)} kun</td>
+                    <td>${Number(p.usage_count || 0)} marta</td>
+                    <td><button class="btn btn-ghost wa-btn-compact" style="color:var(--danger-text);" type="button" data-del-promo="${p.id}">O'chirish</button></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        document.getElementById("admPromoForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const fd = Object.fromEntries(new FormData(e.target).entries());
+          const code = String(fd.code || "").trim().toUpperCase();
+          if (dbOverview) {
+            const r = await adminApi("/api/admin/promo", { method: "POST", body: JSON.stringify({ code, discount_percent: Number(fd.discount_percent) || 0, free_days: Number(fd.free_days) || 0 }) });
+            if (!r.ok) { showToast("Promo kod qo'shilmadi.", "error"); return; }
+            await loadOverview();
+          } else {
+            const list = window.WA_STORE.getLocalPromos();
+            list.unshift({ id: Date.now(), code, discount_percent: Number(fd.discount_percent) || 0, free_days: Number(fd.free_days) || 0, active: 1, usage_count: 0 });
+            writeJson(window.WA_CONFIG.KEYS.promosLocal, list);
+          }
+          showToast("Promo kod saqlandi.", "success");
+          renderPromosTab();
+        });
+        bodyEl.querySelectorAll("[data-del-promo]").forEach((btn) => btn.addEventListener("click", async () => {
+          const id = Number(btn.dataset.delPromo);
+          if (dbOverview) {
+            await adminApi(`/api/admin/promo/${id}`, { method: "DELETE" });
+            await loadOverview();
+          } else {
+            writeJson(window.WA_CONFIG.KEYS.promosLocal, window.WA_STORE.getLocalPromos().filter((x) => x.id !== id));
+          }
+          renderPromosTab();
+        }));
+      }
+
+      function renderAdminsTab() {
+        const admins = dbOverview ? dbOverview.admins : getLocalAdmins();
+        bodyEl.innerHTML = `
+          <div class="mp-form-card" style="max-width:100%;margin-bottom:1.15rem;">
+            <h3 style="margin-bottom:0.65rem;">Yangi admin qo'shish</h3>
+            <form id="admAddAdminForm" class="mp-form-grid">
+              <label class="mp-field">Yangi admin logini *<input name="username" required minlength="3" placeholder="Login" /></label>
+              <label class="mp-field">Paroli *<input name="password" type="password" required minlength="6" placeholder="Kamida 6 belgi" /></label>
+              <label class="mp-field">Huquq darajasi
+                <select name="role"><option value="admin">Admin</option><option value="editor">Editor</option></select>
+              </label>
+              <div class="mp-field" style="justify-content:flex-end;"><button class="btn btn-primary" type="submit">Admin qo'shish</button></div>
+            </form>
+          </div>
+          <div class="mp-table-wrap">
+            <table class="mp-table">
+              <thead><tr><th>ID</th><th>Login</th><th>Rol</th><th>Qo'shgan</th><th>Harakat</th></tr></thead>
+              <tbody>
+                ${admins.map((a) => `
+                  <tr>
+                    <td>#${a.id}</td>
+                    <td><strong>${esc(a.username)}</strong></td>
+                    <td><span class="badge">${esc(a.role)}</span></td>
+                    <td>${esc(a.created_by || "system")}</td>
+                    <td>${a.role === "superadmin" ? `<span class="mp-muted">Asosiy</span>` : `<button class="btn btn-ghost wa-btn-compact" style="color:var(--danger-text);" type="button" data-del-admin="${a.id}">O'chirish</button>`}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        document.getElementById("admAddAdminForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const fd = Object.fromEntries(new FormData(e.target).entries());
+          if (dbOverview) {
+            const r = await adminApi("/api/admin/admins", { method: "POST", body: JSON.stringify(fd) });
+            const d = await r.json().catch(() => ({}));
+            if (!r.ok) { showToast(d.error || "Xatolik.", "error"); return; }
+            await loadOverview();
+          } else {
+            const list = getLocalAdmins();
+            list.push({ id: Date.now(), username: fd.username.trim(), role: fd.role, created_by: "admin", pass: fd.password, created_at: new Date().toISOString() });
+            writeJson(window.WA_CONFIG.KEYS.adminsLocal, list);
+          }
+          showToast("Yangi admin qo'shildi.", "success");
+          renderDashboard();
+        });
+        bodyEl.querySelectorAll("[data-del-admin]").forEach((btn) => btn.addEventListener("click", async () => {
+          const id = Number(btn.dataset.delAdmin);
+          if (dbOverview) {
+            await adminApi(`/api/admin/admins/${id}`, { method: "DELETE" });
+            await loadOverview();
+          } else {
+            writeJson(window.WA_CONFIG.KEYS.adminsLocal, getLocalAdmins().filter((x) => x.id !== id));
+          }
+          showToast("Admin o'chirildi.");
+          renderDashboard();
+        }));
+      }
+
+      function renderPaymentsTab() {
+        const list = dbOverview ? dbOverview.orders : window.WA_STORE.getPaymentHistory();
+        bodyEl.innerHTML = `
+          <div class="mp-table-wrap">
+            <table class="mp-table">
+              <thead><tr><th>ID</th><th>Xizmat</th><th>Summa</th><th>Promo</th><th>Usul / Karta</th><th>Holat</th><th>Amal</th></tr></thead>
+              <tbody>
+                ${list.length ? list.map((p) => {
+                  const code = p.order_code || p.orderId;
+                  const name = p.item_name || p.countryName;
+                  const amount = p.final_amount !== undefined ? formatUZS(p.final_amount) : p.amount;
+                  const promo = p.promo_code || p.promo || "-";
+                  const card = p.masked_card || p.maskedCard || "";
+                  return `
+                    <tr>
+                      <td><code>${esc(code)}</code></td>
+                      <td>${esc(name)}</td>
+                      <td>${esc(amount)}</td>
+                      <td>${esc(promo)}</td>
+                      <td>${esc(p.method)}${card ? `<div class="mp-muted">${esc(card)}</div>` : ""}</td>
+                      <td><span class="badge">${esc(p.status)}</span></td>
+                      <td>
+                        ${dbOverview ? `
+                          <button class="btn btn-outline wa-btn-compact" type="button" data-ord="${esc(code)}" data-st="APPROVED">Tasdiqlash</button>
+                          <button class="btn btn-ghost wa-btn-compact" style="color:var(--danger-text);" type="button" data-ord="${esc(code)}" data-st="REJECTED">Rad etish</button>
+                        ` : "-"}
+                      </td>
+                    </tr>
+                  `;
+                }).join("") : `<tr><td colspan="7" class="mp-muted">Buyurtmalar yo'q.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        `;
+        bodyEl.querySelectorAll("[data-ord]").forEach((btn) => btn.addEventListener("click", async () => {
+          const r = await adminApi("/api/admin/order-status", {
+            method: "POST",
+            body: JSON.stringify({ order_code: btn.dataset.ord, status: btn.dataset.st })
+          });
+          const d = await r.json().catch(() => ({}));
+          await loadOverview();
+          renderPaymentsTab();
+          showToast(d.unlocked ? "Tasdiqlandi va pullik joy/davlat ochildi!" : "Buyurtma holati yangilandi.", "success");
+        }));
+      }
+
+      function renderFactsTab() {
+        const all = window.WA_STORE.getAllCountries();
+        if (!factCountryId || !all.some((c) => c.id === factCountryId)) factCountryId = all[0]?.id || 1;
+        const country = window.WA_STORE.getCountryById(factCountryId);
+        const facts = window.WA_FACTS.ensureCountryFacts(country);
+        const q = factSearch.trim().toLowerCase();
+        const filtered = facts.filter((f) => !q || f.text.toLowerCase().includes(q) || f.category.toLowerCase().includes(q));
+        bodyEl.innerHTML = `
+          <div class="mp-toolbar">
+            <select id="admFactCountry">${all.map((c) => `<option value="${c.id}" ${c.id === factCountryId ? "selected" : ""}>${esc(c.uzName || c.name)}</option>`).join("")}</select>
+            <input id="admFactSearch" type="search" value="${esc(factSearch)}" placeholder="Fakt ichidan qidiring..." />
+            <button id="admRegenFacts" class="btn btn-outline wa-btn-compact" type="button">200 faktni qayta yaratish</button>
+          </div>
+          <div class="mp-table-wrap">
+            <table class="mp-table">
+              <thead><tr><th>#</th><th>Kategoriya</th><th>Fakt matni</th><th>Saqlash</th></tr></thead>
+              <tbody>
+                ${filtered.slice(0, 50).map((f) => `
+                  <tr>
+                    <td>#${f.id}</td>
+                    <td>${esc(f.category)}</td>
+                    <td><input type="text" data-fact-input="${f.id}" value="${esc(f.text)}" style="width:100%;min-width:260px;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:0.4rem 0.6rem;border-radius:8px;font-family:inherit;font-size:0.84rem;" /></td>
+                    <td><button type="button" class="btn btn-primary wa-btn-compact" data-fact-save="${f.id}">Saqlash</button></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        document.getElementById("admFactCountry").addEventListener("change", (e) => { factCountryId = Number(e.target.value); renderFactsTab(); });
+        const fSearchEl = document.getElementById("admFactSearch");
+        fSearchEl.addEventListener("input", () => { factSearch = fSearchEl.value; renderFactsTab(); const el = document.getElementById("admFactSearch"); el.focus(); el.setSelectionRange(el.value.length, el.value.length); });
+        document.getElementById("admRegenFacts").addEventListener("click", () => { window.WA_FACTS.ensureCountryFacts(country, true); showToast("200 ta fakt qayta yaratildi.", "success"); renderFactsTab(); });
+        bodyEl.querySelectorAll("[data-fact-save]").forEach((btn) => btn.addEventListener("click", () => {
+          const fid = Number(btn.dataset.factSave);
+          const inp = bodyEl.querySelector(`[data-fact-input="${fid}"]`);
+          if (inp) window.WA_FACTS.updateFact(factCountryId, fid, inp.value);
+          showToast(`#${fid} fakt saqlandi.`, "success");
+        }));
+      }
+
+      function renderLogsTab() {
+        const logs = dbOverview ? dbOverview.logs : window.WA_STORE.getLocalTgLog();
+        bodyEl.innerHTML = `
+          <div class="mp-table-wrap">
+            <table class="mp-table">
+              <thead><tr><th>Vaqt</th><th>Hodisa</th><th>Sahifa</th><th>Ma'lumot</th></tr></thead>
+              <tbody>
+                ${logs.length ? logs.map((l) => `
+                  <tr>
+                    <td>${esc(new Date(l.created_at || l.at).toLocaleString("uz-UZ"))}</td>
+                    <td><code>${esc(l.event_type || l.eventType)}</code></td>
+                    <td>${esc(l.page || "-")}</td>
+                    <td><code style="font-size:0.75rem;">${esc(l.payload_json || JSON.stringify(l.data))}</code></td>
+                  </tr>
+                `).join("") : `<tr><td colspan="4" class="mp-muted">Loglar yo'q.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function renderSettingsTab() {
+        const settings = window.WA_CONFIG.getSiteSettings();
+        bodyEl.innerHTML = `
+          <div class="mp-form-card">
+            <h3 style="margin-bottom:0.65rem;">Sozlamalar va integratsiya</h3>
+            <div class="mp-notice" style="margin-bottom:1rem;display:grid;gap:0.35rem;">
+              <div><strong>Bot:</strong> <code>${esc(window.WA_CONFIG.TELEGRAM_BOT_USERNAME)}</code></div>
+              <div><strong>Payme Merchant ID:</strong> <code>${dbOverview?.paymeConfigured ? "sozlangan (.env)" : "(bo'sh qoldirilgan)"}</code></div>
+              <div><strong>SQLite Database:</strong> <code>${dbOverview ? "data/world_academy.db (faol)" : "Lokal brauzer rejimi"}</code></div>
+              <div><strong>Teacher nomi:</strong> <code>World Teacher</code></div>
+            </div>
+            <form id="admSettingsForm" class="mp-form-grid">
+              <label class="mp-field">Standart taymer (daqiqa)<input name="defaultTimerMinutes" type="number" min="1" value="${settings.defaultTimerMinutes}" /></label>
+              <label class="mp-field full">To'lov izohi<input name="cardNote" value="${esc(settings.cardNote)}" /></label>
+              <div class="mp-field full"><button class="btn btn-primary" type="submit">Saqlash</button></div>
+            </form>
+          </div>
+        `;
+        document.getElementById("admSettingsForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const fd = Object.fromEntries(new FormData(e.target).entries());
+          window.WA_CONFIG.saveSiteSettings({ defaultTimerMinutes: Math.max(1, Number(fd.defaultTimerMinutes) || 45), cardNote: fd.cardNote.trim() });
+          showToast("Sozlamalar saqlandi.", "success");
+        });
+      }
+
+      function openEditModal(id) {
+        const c = window.WA_STORE.getCountryById(id);
+        if (!c) return;
+        document.getElementById("ecTitle").textContent = c.uzName || c.name;
+        editForm.elements.id.value = String(c.id);
+        editForm.elements.uzName.value = c.uzName || c.name;
+        editForm.elements.capital.value = c.capital || "";
+        editForm.elements.isPaid.value = c.isPaid ? "1" : "0";
+        editForm.elements.price.value = String(c.price || 0);
+        editForm.elements.timerMinutes.value = String(c.timerMinutes || 45);
+        editForm.elements.description.value = c.description || "";
+        editModal.classList.add("open");
+      }
+
+      document.getElementById("ecCloseBtn").addEventListener("click", () => editModal.classList.remove("open"));
+      editModal.addEventListener("click", (e) => { if (e.target === editModal) editModal.classList.remove("open"); });
+      document.getElementById("ecResetTimerBtn").addEventListener("click", () => {
+        window.WA_TIMER.ensureTimer(Number(editForm.elements.id.value), Math.max(1, Number(editForm.elements.timerMinutes.value) || 45), true);
+        showToast("Taymer qayta boshlandi.", "success");
+      });
+      editForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = Object.fromEntries(new FormData(editForm).entries());
+        const isPaid = fd.isPaid === "1";
+        window.WA_STORE.updateCountry(Number(fd.id), {
+          uzName: fd.uzName.trim(),
+          capital: fd.capital.trim(),
+          isPaid,
+          price: isPaid ? Math.max(1000, Number(fd.price) || 10000) : 0,
+          timerMinutes: Math.max(1, Number(fd.timerMinutes) || 45),
+          description: fd.description.trim()
+        });
+        editModal.classList.remove("open");
+        showToast("Davlat yangilandi.", "success");
+        renderDashboard();
+      });
+
+      checkAuth();
+    })();
+  </script>
+</body>
+</html>
