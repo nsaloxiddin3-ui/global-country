@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>World Academy — 108 Davlat, Pullik Joylar va World Teacher</title>
+  <meta name="description" content="World Academy: 108+ davlat, pullik joylar, har bir davlat uchun 200 ta fakt, 3D globus, tillar, Payme to'lov va Telegram bot." />
+
+  <meta name="google-site-verification" content="QLavgJM2jkdF6zlF9AFrLouC0GDi_oeL9wXFZZhz-MQ" />
+  <meta name="google-site-verification" content="my53FsGQBIBLodBHFaiBKDBiIuHq8TLgBhuZnAiuDKQ" />
+  <meta name="robots" content="index, follow" />
+  <meta name="googlebot" content="index, follow" />
+  <meta name="author" content="World Academy" />
+  <meta name="theme-color" content="#101827" />
+
+  <meta property="og:title" content="World Academy — Global Atlas" />
+  <meta property="og:description" content="108+ davlat bo'yicha tarix, madaniyat, pullik joylar, 200 tadan fakt va World Teacher platformasi." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://subtle-sunburst-ad563f.netlify.app/" />
+  <meta property="og:image" content="https://subtle-sunburst-ad563f.netlify.app/assets/hero-world.jpg" />
+
+  <link rel="canonical" href="https://subtle-sunburst-ad563f.netlify.app/" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/logo_image_BAR.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="multi-page.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "World Academy",
+    "url": "https://subtle-sunburst-ad563f.netlify.app/",
+    "logo": "https://subtle-sunburst-ad563f.netlify.app/assets/logo_image_BAR.png",
+    "description": "108+ davlat, pullik joylar, 200 ta fakt, tillar va World Teacher ta'lim platformasi."
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#mainContent">Asosiy mazmunga o'tish</a>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="assets/logo_image_BAR.png" alt="" />
+      </span>
+      <span class="brand-text">
+        <span class="brand-title">WORLD<span class="brand-light">ACADEMY</span></span>
+        <span class="brand-sub">GLOBAL ATLAS</span>
+      </span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Asosiy menyu">
+      <a href="countries.html" data-i18n="nav_countries">Davlatlar</a>
+      <a href="places.html" data-i18n="nav_places">Joylar</a>
+      <a href="add-country.html">Qo'shish</a>
+      <a href="payment.html">To'lov</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">Aloqa</a>
+      <details class="nav-dropdown">
+        <summary data-i18n="nav_tools">Vositalar</summary>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-content">
+            <a href="login.html">Kirish / Ro'yxatdan o'tish</a>
+            <button class="nav-btn" id="navSpotlightBtn" type="button" title="Tezkor qidiruv (Ctrl+K)">Qidirish</button>
+            <button class="nav-btn" id="navQuizBtn" type="button" data-i18n="nav_quiz">Viktorina</button>
+            <button class="nav-btn" id="navStudioBtn" type="button" data-i18n="nav_studio">So'zlar va Writing</button>
+            <button class="nav-btn" id="navCompareBtn" type="button"><span data-i18n="nav_compare">Taqqoslash</span> <span class="nav-pill" id="navCompareCount">0</span></button>
+            <button class="nav-btn" id="navAiBtn" type="button" data-i18n="nav_ai">World Teacher</button>
+          </div>
+        </div>
+      </details>
+    </nav>
+    <div class="style-controls" aria-label="Ko'rinish sozlamalari">
+      <select id="uiLangSelect" class="top-select" aria-label="Sayt tilini tanlash">
+        <option value="uz">O'zbekcha</option>
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+      </select>
+      <select id="themeSelect" class="top-select" aria-label="Stil tanlash">
+        <option value="midnight">Midnight</option>
+        <option value="emerald">Emerald</option>
+        <option value="royal">Royal</option>
+        <option value="light">Yorug'</option>
+      </select>
+      <button class="btn btn-outline btn-sm neon-toggle active" id="neonToggleBtn" type="button" aria-pressed="true">Neon</button>
+    </div>
+    <div class="top-actions" id="topActions">
+      <a class="btn wa-btn-compact tg-btn hide-md" data-tg-bot href="https://t.me/world_academy_bot" target="_blank" rel="noopener noreferrer">Telegram Bot</a>
+      <button class="btn btn-outline wa-btn-compact" type="button" data-download-site="header"><span class="wa-btn-dl-label">Yuklab olish</span></button>
+      <button class="btn btn-ghost wa-btn-compact" id="loginOpen" type="button">Kirish</button>
+      <button class="btn btn-primary wa-btn-compact" id="registerOpen" type="button">Boshlash</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menyu" aria-controls="mainNav" aria-expanded="false">≡</button>
+    </div>
+  </header>
+
+  <main id="mainContent" tabindex="-1">
+    <!-- Clean, Beautiful, Easy-to-Understand Entrance -->
+    <section class="entrance-hero">
+      <div>
+        <div class="entrance-eyebrow">108+ DAVLAT - ODDIY VA QULAY</div>
+        <h1 class="entrance-title">Dunyoni <span>bir joyda</span><br />oson o'rganing.</h1>
+        <p class="entrance-lead">
+          Davlatlar tarixi, mashhur va pullik joylar, har bir davlat uchun 200 ta fakt hamda World Teacher — hammasi sodda va tushunarli tartibda.
+        </p>
+        <div class="entrance-actions">
+          <a class="btn btn-primary btn-large" href="countries.html">Davlatlarni ko'rish</a>
+          <a class="btn btn-outline btn-large" href="places.html#paid-places">Pullik joylar</a>
+          <a class="btn tg-btn btn-large" data-tg-bot href="https://t.me/world_academy_bot" target="_blank" rel="noopener noreferrer">Telegram bot</a>
+        </div>
+        <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-ghost btn-sm" id="heroAiVoiceBtn" type="button">World Teacher bilan suhbat</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-download-site="hero">Saytni yuklab olish</button>
+          <a class="btn btn-ghost btn-sm" href="login.html">Hisobga kirish</a>
+        </div>
+      </div>
+
+      <div class="entrance-visual">
+        <img src="assets/hero-world.jpg" alt="World Academy global atlas" />
+        <div class="entrance-visual-caption">
+          <div>
+            <strong>World Academy Atlas</strong>
+            <small>108 davlat, 200 tadan fakt, 6 ta maxsus pullik joy</small>
+          </div>
+          <a class="btn btn-primary wa-btn-compact" href="places.html">Ochish</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Search: Pick EXACTLY where to jump -->
+    <section class="entrance-search-wrap" aria-label="Tezkor qidiruv">
+      <div class="smart-search-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <strong style="font-size:0.9rem;">Nima qidiryapsiz? Kerakli bo'limni tanlang va darhol kiring</strong>
+          <span class="mp-muted" style="font-size:0.78rem;">Masalan: Yaponiya, Registon, To'lov</span>
+        </div>
+        <div class="smart-search-row">
+          <select id="homeSearchScope" aria-label="Qidiruv bo'limi">
+            <option value="all">Barchasi</option>
+            <option value="countries">Davlatlar</option>
+            <option value="places">Pullik joylar</option>
+            <option value="facts">200 ta fakt</option>
+            <option value="payment">To'lov va Promo</option>
+            <option value="faq">Savol-javoblar (FAQ)</option>
+            <option value="teacher">World Teacher</option>
+          </select>
+          <input id="homeSearchInput" type="search" placeholder="So'z yozing (masalan: Turkiya, Kapadokiya)..." />
+          <button class="btn btn-primary" id="homeSearchGoBtn" type="button">Kirish</button>
+        </div>
+        <div id="homeSearchResults" class="smart-search-results"></div>
+      </div>
+    </section>
+
+    <!-- 3 Simple Steps so anyone instantly understands -->
+    <section class="quick-steps" aria-label="Qanday boshlash">
+      <a class="quick-step-card" href="countries.html">
+        <span class="quick-step-num">1</span>
+        <div>
+          <h3>Davlat tanlang</h3>
+          <p>Bepul yoki pullik davlatlar ichidan o'zingizga qiziq mamlakatni oching.</p>
+        </div>
+      </a>
+      <a class="quick-step-card" href="places.html#paid-places">
+        <span class="quick-step-num">2</span>
+        <div>
+          <h3>Joylar va 200 faktni o'qing</h3>
+          <p>Maxsus suratlar bilan bezatilgan joylar va 200 tadan noyob faktni ko'ring.</p>
+        </div>
+      </a>
+      <a class="quick-step-card" data-tg-bot href="https://t.me/world_academy_bot" target="_blank" rel="noopener noreferrer">
+        <span class="quick-step-num">3</span>
+        <div>
+          <h3>Botda davom eting</h3>
+          <p>@world_academy_bot ga davlat nomini yozing — javob darhol keladi.</p>
+        </div>
+      </a>
+    </section>
+
+    <!-- Exclusive Paid Places Showcase with Custom Generated Art -->
+    <section class="showcase-section" id="paid-places-home">
+      <div class="showcase-head">
+        <div>
+          <div class="eyebrow">QIZIQARLI PULLIK JOYLAR</div>
+          <h2>Dunyoning eng <span>ta'sirli maskanlari</span></h2>
+        </div>
+        <a class="btn btn-outline" href="places.html#paid-places">Barchasini ko'rish</a>
+      </div>
+      <div class="mp-grid" id="homePaidPlacesGrid"></div>
+    </section>
+
+    <!-- Interactive 3D Globe Section -->
+    <section class="hero" style="padding-top:1.5rem;">
+      <div>
+        <div class="eyebrow" data-hero-enter="0" data-i18n="hero_eyebrow">BILIM CHEGARASIZ - 108 MAMLAKAT</div>
+        <h2 style="font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;margin-bottom:0.75rem;">Interaktiv 3D Globus<br />va <span>World Teacher</span></h2>
+        <p class="hero-text" data-hero-enter="2" data-i18n="hero_text">
+          Globusni sudrab aylantiring, istagan davlat nuqtasini bosing, so'z va writing mashqlarini bajaring hamda ball to'plang.
+        </p>
+        <div class="hero-buttons" data-hero-enter="3">
+          <button class="btn btn-primary btn-large" id="heroStart" type="button" data-i18n="hero_start">Bepul boshlash</button>
+          <button class="btn btn-outline btn-large" id="heroStudioBtn" type="button" data-i18n="hero_studio">So'zlar va Writing</button>
+          <button class="btn btn-ghost btn-large" id="heroQuizBtn" type="button" data-i18n="hero_quiz">Viktorina</button>
+        </div>
+        <div class="progress-banner">
+          <div class="progress-meta">
+            <span>O'quv jarayoni: <strong id="progressLabel">0 / 108 davlat</strong></span>
+            <span>Daraja: <span class="rank-chip" id="rankLabel">Sayohatchi</span></span>
+            <span>Ball: <strong id="scoreLabel">0</strong></span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-tools">
+            <button class="btn btn-outline btn-sm" id="randomCountryBtn" type="button">Tasodifiy davlat</button>
+            <button class="btn btn-outline btn-sm" id="favFilterQuickBtn" type="button">Sevimlilar (<span id="favCountLabel">0</span>)</button>
+            <button class="btn btn-ghost btn-sm" id="resetProgressBtn" type="button">Jarayonni tozalash</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="globe-stage" data-hero-enter="4">
+        <canvas id="globeCanvas" aria-label="Interaktiv 3D dunyo globusi"></canvas>
+        <div class="globe-tooltip" id="globeTooltip"></div>
+        <div class="float-card card-top">
+          <div><b>108 mamlakat</b><small>Interaktiv 3D globus</small></div>
+        </div>
+        <div class="float-card card-bottom">
+          <div><b>Sudrab aylantiring</b><small>Nuqtani bosib darsni oching</small></div>
+        </div>
+        <div class="globe-nav" id="globeNav" aria-label="Mintaqaga burish">
+          <button type="button" id="toggleLinesBtn" class="globe-lines-btn active">Chiziqlar</button>
+          <button type="button" data-focus-lon="72" data-focus-lat="34">Osiyo</button>
+          <button type="button" data-focus-lon="15" data-focus-lat="49">Yevropa</button>
+          <button type="button" data-focus-lon="20" data-focus-lat="5">Afrika</button>
+          <button type="button" data-focus-lon="-75" data-focus-lat="15">Amerika</button>
+          <button type="button" data-focus-lon="142" data-focus-lat="-25">Okeaniya</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><strong id="statCountries">108</strong><span>Davlat darslari</span></div>
+      <div><strong>200+</strong><span>Har bir davlatga fakt</span></div>
+      <div><strong>6</strong><span>Maxsus pullik joy</span></div>
+      <div><strong>World Teacher</strong><span>Ovozli va matnli ustoz</span></div>
+    </section>
+
+    <section class="section" id="countries">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">DUNYO KATALOGI</div>
+          <h2>Qaysi mamlakatdan<br /><span>boshlaymiz?</span></h2>
+        </div>
+        <p>Qidiring, mintaqa va holat bo'yicha saralang hamda 3 tagacha davlatni taqqoslang.</p>
+      </div>
+
+      <div class="filterbar">
+        <label class="searchbox">
+          <input id="searchInput" type="search" placeholder="Davlat yoki poytaxt (masalan: O'zbekiston, Tokio)..." />
+        </label>
+        <select id="regionFilter" aria-label="Mintaqa filtri">
+          <option value="">Barcha mintaqalar</option>
+          <option value="Osiyo">Osiyo</option>
+          <option value="Yevropa">Yevropa</option>
+          <option value="Afrika">Afrika</option>
+          <option value="Shimoliy Amerika">Shimoliy Amerika</option>
+          <option value="Janubiy Amerika">Janubiy Amerika</option>
+          <option value="Okeaniya">Okeaniya</option>
+        </select>
+        <select id="statusFilter" aria-label="Holat filtri">
+          <option value="all">Barcha holatlar</option>
+          <option value="todo">O'rganilmagan</option>
+          <option value="done">Yakunlangan</option>
+          <option value="fav">Sevimlilar</option>
+        </select>
+        <select id="sortFilter" aria-label="Saralash">
+          <option value="name">Alifbo (A-Z)</option>
+          <option value="name_desc">Alifbo (Z-A)</option>
+          <option value="score">Ball bo'yicha</option>
+          <option value="region">Mintaqa bo'yicha</option>
+        </select>
+        <div class="view-toggle" id="viewToggle" role="group" aria-label="Ko'rinish rejimi">
+          <button type="button" data-view="grid">Karta</button>
+          <button class="active" type="button" data-view="line">Qator</button>
+        </div>
+        <span class="result-count" id="resultCount">108 ta davlat</span>
+      </div>
+
+      <div class="region-pills" id="regionPills" aria-label="Tezkor mintaqa filtrlari">
+        <button class="region-pill active" type="button" data-region-pill="">Barchasi</button>
+        <button class="region-pill" type="button" data-region-pill="Osiyo">Osiyo</button>
+        <button class="region-pill" type="button" data-region-pill="Yevropa">Yevropa</button>
+        <button class="region-pill" type="button" data-region-pill="Afrika">Afrika</button>
+        <button class="region-pill" type="button" data-region-pill="Shimoliy Amerika">Shimoliy Amerika</button>
+        <button class="region-pill" type="button" data-region-pill="Janubiy Amerika">Janubiy Amerika</button>
+        <button class="region-pill" type="button" data-region-pill="Okeaniya">Okeaniya</button>
+      </div>
+
+      <div class="catalog-scroll-box" id="catalogScrollBox" role="region" aria-label="Davlatlar katalogi ro'yxati">
+        <div class="country-grid line-view" id="countryGrid"></div>
+      </div>
+
+      <div class="center">
+        <button class="btn btn-outline" id="showMoreBtn" type="button">Yana ko'rsatish</button>
+        <button class="btn btn-ghost" id="showAllBtn" type="button">Barchasini ko'rsatish</button>
+      </div>
+    </section>
+
+    <section class="section places-section" id="places">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" data-i18n="places_eyebrow">DUNYO SHAHARLARI</div>
+          <h2 data-i18n-html="places_title">Mashhur joylar<br /><span>jonli rasmlarda.</span></h2>
+        </div>
+        <p data-i18n="places_desc">Toshkent, Samarqand, Istanbul, Parij, Tokio va boshqa shaharlarning ma'lumotlari hamda World Teacher yordami.</p>
+      </div>
+      <div class="lang-toolbar">
+        <div class="lang-pills" id="placesFilterPills">
+          <button class="region-pill active" type="button" data-place-cat="all">Barchasi</button>
+          <button class="region-pill" type="button" data-place-cat="city">Shaharlar</button>
+          <button class="region-pill" type="button" data-place-cat="heritage">Tarixiy meros</button>
+          <button class="region-pill" type="button" data-place-cat="nature">Tabiat</button>
+          <button class="region-pill" type="button" data-place-cat="modern">Zamonaviy</button>
+        </div>
+        <input id="placesSearchInput" class="vocab-search" type="search" aria-label="Joylar bo'yicha qidirish" placeholder="Joy yoki shahar qidirish..." style="max-width:300px;" />
+      </div>
+      <div class="places-grid" id="placesGrid"></div>
+      <div class="center">
+        <button class="btn btn-outline" id="showMorePlacesBtn" type="button" hidden>Yana 8 ta ko'rsatish</button>
+      </div>
+    </section>
+
+    <section class="section languages-section" id="languages">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" data-i18n="lang_eyebrow">TILLAR AKADEMIYASI</div>
+          <h2 data-i18n-html="lang_title">Dunyo tillarini<br /><span>oson o'rganing.</span></h2>
+        </div>
+        <p data-i18n="lang_desc">Har bir tilning salomlashishi, talaffuzi, kundalik so'zlari va World Teacher bilan mashqlar.</p>
+      </div>
+      <div class="lang-toolbar">
+        <div class="lang-pills" id="langFilterPills">
+          <button class="region-pill active" type="button" data-lang-cat="all" data-i18n="lang_all">Barchasi</button>
+          <button class="region-pill" type="button" data-lang-cat="popular" data-i18n="lang_popular">Mashhur tillar</button>
+          <button class="region-pill" type="button" data-lang-cat="europe" data-i18n="lang_europe">Yevropa</button>
+          <button class="region-pill" type="button" data-lang-cat="asia" data-i18n="lang_asia">Osiyo va Sharq</button>
+          <button class="region-pill" type="button" data-lang-cat="turkic" data-i18n="lang_turkic">Turk tillari</button>
+        </div>
+        <input id="langSearchInput" class="vocab-search" type="search" aria-label="Tillar bo'yicha qidirish" placeholder="Til yoki salom qidirish..." style="max-width:300px;" />
+      </div>
+      <div class="languages-grid" id="languagesGrid"></div>
+      <div class="center">
+        <button class="btn btn-outline" id="showMoreLanguagesBtn" type="button" hidden>Yana 8 ta ko'rsatish</button>
+      </div>
+    </section>
+
+    <section class="learning-section" id="how">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">O'QUV METODIKASI</div>
+          <h2>To'rtta yo'nalish.<br /><span>To'liq dunyo bilimi.</span></h2>
+        </div>
+        <p>Har bir davlat kartochkasida tarix, madaniyat, tabiat, so'zlar banki, Writing tekshiruvi, ovozli mashqlar va testlar mavjud.</p>
+      </div>
+      <div class="learning-grid">
+        <article class="learning-card">
+          <span class="learn-number">01</span>
+          <h3>Tarix va Tabiat</h3>
+          <p>108 ta davlatning tarixiy bosqichlari, madaniyati, iqlimi va geografiyasi.</p>
+        </article>
+        <article class="learning-card">
+          <span class="learn-number">02</span>
+          <h3>So'zlar va Lug'at</h3>
+          <p>Har bir davlat tili bo'yicha kundalik so'zlar, kartochkalar va talaffuz.</p>
+        </article>
+        <article class="learning-card">
+          <span class="learn-number">03</span>
+          <h3>Writing Studiyasi</h3>
+          <p>Mavzular bo'yicha matn yozing, World Teacher xatolarni tuzatib tahlil beradi.</p>
+        </article>
+        <article class="learning-card">
+          <span class="learn-number">04</span>
+          <h3>World Teacher</h3>
+          <p>Ovozli va matnli suhbat qiling, talaffuzni va bilimlarni mashq qiling.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="pricing-section pricing-enhanced" id="pricing">
+      <div class="pricing-header-row">
+        <div>
+          <div class="eyebrow" data-i18n="sub_eyebrow">OBUNA REJALARI</div>
+          <h2 data-i18n-html="sub_title">Bilimga yo'l<br /><span>ochiq.</span></h2>
+          <p data-i18n="sub_desc">O'zingizga mos reja tanlang va barcha bo'limlarni qulay oching.</p>
+        </div>
+        <div class="billing-toggle" id="billingToggle" role="group" aria-label="To'lov davri">
+          <button class="active" type="button" data-billing="monthly" data-i18n="sub_monthly">Oylik</button>
+          <button type="button" data-billing="yearly"><span data-i18n="sub_yearly">Yillik</span> <span class="save-badge">-25%</span></button>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div class="price-top">
+            <span>STARTER</span>
+            <span class="popular" style="background:rgba(148,163,184,0.16);color:var(--text-soft);" data-i18n="sub_free_tag">BEPUL</span>
+          </div>
+          <div class="free-price">0 <small>UZS</small></div>
+          <div class="free-caption" data-i18n="sub_free_cap">Doimiy bepul kirish</div>
+          <div class="price-divider"></div>
+          <ul>
+            <li data-i18n="sub_f1">108 ta davlat katalogi va 3D globus</li>
+            <li data-i18n="sub_f2">Tarix, madaniyat va tabiat darslari</li>
+            <li data-i18n="sub_f3">Asosiy so'zlar va talaffuz tinglash</li>
+            <li data-i18n="sub_f4">Brauzerda avtomatik saqlash</li>
+          </ul>
+          <button class="btn btn-outline btn-full" id="priceFreeBtn" type="button" data-i18n="sub_btn_free">Bepul boshlash</button>
+        </article>
+
+        <article class="price-card price-card-featured">
+          <div class="price-top">
+            <span>WORLD ACADEMY PASS</span>
+            <span class="popular" data-i18n="sub_pop_tag">OMMABOP</span>
+          </div>
+          <div class="free-price"><span id="passPriceValue">3 000</span> <small id="passPriceUnit">UZS / oy</small></div>
+          <div class="free-caption" data-i18n="sub_pass_cap">Promo kod orqali chegirma imkoniyati</div>
+          <div class="price-divider"></div>
+          <ul>
+            <li data-i18n="sub_p1">Barcha so'zlar va Flashcards</li>
+            <li data-i18n="sub_p2">Bilim testlari va Tezkor viktorina</li>
+            <li data-i18n="sub_p3">3 tagacha davlatni yonma-yon taqqoslash</li>
+            <li data-i18n="sub_p4">Payme va karta orqali to'lov so'rovi</li>
+          </ul>
+          <button class="btn btn-primary btn-full subscribe-trigger" data-plan="pass" id="priceStart" type="button" data-i18n="sub_btn_pass">Obuna bo'lish</button>
+        </article>
+
+        <article class="price-card">
+          <div class="price-top">
+            <span>PRO POLYGLOT</span>
+            <span class="popular" style="background:rgba(16,185,129,0.18);color:var(--accent);" data-i18n="sub_pro_tag">ENG TO'LIQ</span>
+          </div>
+          <div class="free-price"><span id="proPriceValue">9 000</span> <small id="proPriceUnit">UZS / oy</small></div>
+          <div class="free-caption" data-i18n="sub_pro_cap">World Teacher va Writing Studiyasi</div>
+          <div class="price-divider"></div>
+          <ul>
+            <li data-i18n="sub_r1">World Teacher ovozli va matnli dialog</li>
+            <li data-i18n="sub_r2">Writing 100 ballik tekshiruv va tahlil</li>
+            <li data-i18n="sub_r3">Istalgan tilda yangi so'zlar yaratish</li>
+            <li data-i18n="sub_r4">Barcha pullik joylarga chegirmalar</li>
+          </ul>
+          <button class="btn btn-success btn-full subscribe-trigger" data-plan="pro" id="priceProBtn" type="button" data-i18n="sub_btn_pro">Pro obunani tanlash</button>
+        </article>
+      </div>
+      <div class="pricing-note" style="text-align:center;margin-top:1.2rem;" data-i18n="sub_note">108 ta davlat - 20+ til - Payme / Uzcard - Istalgan vaqtda bekor qilish</div>
+    </section>
+
+    <section class="section" id="reviews" aria-labelledby="reviewsTitle">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">SHARHLAR VA FIKRLAR</div>
+          <h2 id="reviewsTitle">O'quvchilar <span>fikri.</span></h2>
+        </div>
+        <p>Anonim va neytral sharhlar — shaxsiy ma'lumotlar joylanmaydi.</p>
+      </div>
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div class="review-stars">5 / 5</div>
+          <p class="mp-muted">Har bir davlat bo'yicha 200 tadan fakt va qulay qidiruv tizimi geografiya darslarini juda osonlashtirdi.</p>
+          <strong>O'quvchi</strong>
+        </article>
+        <article class="review-card">
+          <div class="review-stars">5 / 5</div>
+          <p class="mp-muted">Pullik joylar suratlari va qidiruv bo'limi orqali kerakli sahifani bir soniyada topish mumkin.</p>
+          <strong>Talaba</strong>
+        </article>
+        <article class="review-card">
+          <div class="review-stars">5 / 5</div>
+          <p class="mp-muted">Telegram botga davlat nomini yozishning o'zi kifoya — barcha ma'lumot qulay shaklda keladi.</p>
+          <strong>O'qituvchi</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta cta-newsletter">
+      <div style="flex:1;min-width:250px;">
+        <div class="eyebrow" data-i18n="cta_eyebrow">YANGILIKLAR</div>
+        <h2 data-i18n="cta_title">Dunyo seni kutmoqda.</h2>
+        <p data-i18n="cta_desc">Haftalik yangi so'zlar to'plami va foydali maslahatlar uchun obuna bo'ling.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input id="newsletterEmail" type="email" aria-label="Yangiliklar uchun email manzili" placeholder="Email manzilingiz" required />
+          <button class="btn btn-light" type="submit" data-i18n="cta_sub_btn">Obuna bo'lish</button>
+        </form>
+        <div id="newsletterStatus" class="newsletter-status" role="status" aria-live="polite"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.65rem;align-items:flex-start;">
+        <button class="btn btn-light btn-large" id="ctaStart" type="button" data-i18n="cta_account_btn">Hisob yaratish</button>
+        <button class="btn btn-outline btn-large" id="ctaSubModalBtn" type="button" style="border-color:rgba(255,255,255,0.35);color:#fff;" data-i18n="cta_pass_btn">Obunani faollashtirish</button>
+      </div>
+    </section>
+
+    <div class="ad-slot ad-slot-footer" data-ad-slot="home-footer" aria-label="Reklama joyi">
+      Reklama joyi (bo'sh slot)
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="assets/logo_image_BAR.png" alt="" />
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">WORLD<span class="brand-light">ACADEMY</span></span>
+            <span class="brand-sub">GLOBAL ATLAS</span>
+          </span>
+        </a>
+        <p style="margin-top:0.75rem;max-width:320px;line-height:1.55;" data-i18n="footer_about">
+          108+ davlat, 200 tadan fakt, pullik joylar, Writing studiyasi va World Teacher platformasi.
+        </p>
+      </div>
+      <div class="footer-links-col">
+        <strong data-i18n="footer_nav">Bo'limlar</strong>
+        <a href="countries.html" data-i18n="nav_countries">Davlatlar</a>
+        <a href="places.html">Joylar va 200 fakt</a>
+        <a href="add-country.html">Yangi davlat qo'shish</a>
+        <a href="payment.html">Payme / To'lov</a>
+        <a href="faq.html">FAQ / Yordam</a>
+        <a href="about.html">Biz haqimizda</a>
+        <a href="login.html">Kirish / Ro'yxatdan o'tish</a>
+      </div>
+      <div class="footer-links-col">
+        <strong data-i18n="footer_tools">O'quv vositalari</strong>
+        <button type="button" id="footerStudioLink" data-i18n="nav_studio">So'zlar va Writing</button>
+        <button type="button" id="footerAiLink" data-i18n="nav_ai">World Teacher</button>
+        <button type="button" id="footerQuizLink" data-i18n="nav_quiz">Viktorina</button>
+        <button type="button" id="footerSubLink" data-i18n="sub_btn_pass">Obuna bo'lish</button>
+        <button type="button" data-download-site="footer">World Academy saytini yuklab olish</button>
+        <a data-tg-bot href="https://t.me/world_academy_bot" target="_blank" rel="noopener noreferrer">Telegram bot</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>2026 World Academy. <span id="footerCount">108</span> ta davlat bo'yicha interaktiv platforma.</span>
+      <span id="footerSubBadge"></span>
+    </div>
+  </footer>
+
+  <!-- Floating Compare Dock -->
+  <div class="compare-dock" id="compareDock" role="region" aria-label="Taqqoslash paneli">
+    <div class="compare-dock-items" id="compareDockItems"></div>
+    <div class="compare-dock-actions">
+      <button class="btn btn-primary btn-sm" id="openCompareBtn" type="button">Taqqoslash</button>
+      <button class="btn btn-ghost btn-sm" id="clearCompareBtn" type="button">Tozalash</button>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Yuqoriga qaytish">↑</button>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal">
+      <button class="modal-close" data-close aria-label="Yopish">×</button>
+      <div class="eyebrow">WORLD ACADEMY HISOB</div>
+      <h2 id="authTitle">Hisob yaratish</h2>
+      <p id="authDesc" style="color:var(--text-muted);font-size:0.9rem;margin-top:0.25rem;">
+        O'quv jarayonini saqlash uchun tizimga kiring yoki ro'yxatdan o'ting.
+      </p>
+      <form id="authForm">
+        <label id="nameWrap">
+          Ismingiz
+          <input name="name" autocomplete="name" placeholder="Ismingizni kiriting" required />
+        </label>
+        <label>
+          Login yoki Email
+          <input name="email" type="text" autocomplete="username" placeholder="Login yoki email" required />
+        </label>
+        <label>
+          Parol
+          <input name="password" type="password" minlength="6" autocomplete="new-password" placeholder="Parol" required />
+        </label>
+        <button class="btn btn-primary btn-full" id="authSubmit" type="submit">Hisob yaratish</button>
+      </form>
+      <div class="switch-auth">
+        <span id="switchText">Hisobingiz bormi?</span>
+        <button id="switchAuth" type="button">Kirish</button>
+      </div>
+      <div class="form-message" id="authMessage" role="alert"></div>
+    </div>
+  </div>
+
+  <!-- Country Lesson & Quiz Modal -->
+  <div class="modal-backdrop" id="countryModal" role="dialog" aria-modal="true" aria-labelledby="mName">
+    <div class="modal modal-wide">
+      <button class="modal-close" data-close aria-label="Yopish">×</button>
+      <div class="country-header">
+        <div class="country-header-main">
+          <span class="country-flag" id="mFlag"></span>
+          <div>
+            <div class="eyebrow" id="mRegion" style="margin-bottom:0.15rem;">MINTAQA</div>
+            <h2 id="mName">Davlat</h2>
+            <div class="country-capital" id="mCapital">Poytaxt</div>
+          </div>
+        </div>
+        <div class="country-header-tools">
+          <button class="btn btn-outline btn-sm" id="modalFavBtn" type="button">Sevimli</button>
+          <button class="btn btn-outline btn-sm" id="modalCompareBtn" type="button">Taqqoslash</button>
+          <button class="btn btn-outline btn-sm" id="modalAiBtn" type="button">World Teacher</button>
+        </div>
+      </div>
+      <div id="mPhotoBanner" class="country-photo-banner"></div>
+      <div id="mGreetingBar" style="margin-bottom:0.6rem;"></div>
+      <p id="mDesc" style="color:var(--text-soft);font-size:0.94rem;"></p>
+
+      <div class="facts-strip" id="mFacts"></div>
+
+      <div class="tabs" id="countryTabs">
+        <button class="active" data-tab="history" type="button">Tarix</button>
+        <button data-tab="places" type="button">Joylar</button>
+        <button data-tab="culture" type="button">Madaniyat</button>
+        <button data-tab="nature" type="button">Tabiat</button>
+        <button data-tab="vocab" type="button">So'zlar</button>
+        <button data-tab="writing" type="button">Writing</button>
+        <button data-tab="speak" type="button">Gapirish</button>
+        <button data-tab="quiz" type="button">Bilim testi</button>
+      </div>
+
+      <div class="tab-panel" id="tabPanel"></div>
+
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <button class="btn btn-success" id="completeBtn" type="button">Darsni yakunlash (+100 ball)</button>
+        <button class="btn btn-outline" id="paymeBtn" type="button">Payme to'lov</button>
+      </div>
+
+      <div class="locked-box" id="lockedBox" style="display:none;">
+        Natijalar hozircha ushbu brauzerda saqlanmoqda.
+        <div style="margin-top:0.65rem;">
+          <button class="btn btn-primary btn-sm" id="lockedLoginBtn" type="button">Kirish / Ro'yxatdan o'tish</button>
+        </div>
+      </div>
+
+      <div class="modal-footer-nav">
+        <button class="btn btn-ghost btn-sm" id="prevCountryBtn" type="button">Oldingi davlat</button>
+        <span id="modalIndexLabel" style="font-size:0.82rem;color:var(--text-muted);"></span>
+        <button class="btn btn-ghost btn-sm" id="nextCountryBtn" type="button">Keyingi davlat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats / Profile Modal -->
+  <div class="modal-backdrop" id="statsModal" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
+    <div class="modal modal-wide">
+      <button class="modal-close" data-close aria-label="Yopish">×</button>
+      <div class="eyebrow">STATISTIKA VA PROFIL</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;padding-right:2.4rem;">
+        <h2 id="statsTitle">O'quv natijalari</h2>
+        <button class="btn btn-outline btn-sm" id="copyStatsBtn" type="button">Natijani nusxalash</button>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div id="regionStatsBox" style="margin-top:0.75rem;"></div>
+      <div id="achievementsBox" style="margin-top:1rem;"></div>
+      <div id="adminBox" style="display:none;margin-top:1rem;padding:1rem;background:var(--bg);border:1px solid var(--border);border-radius:12px;">
+        <div class="eyebrow" style="margin-bottom:0.4rem;">ADMIN STATISTIKA</div>
+        <div id="adminStatsText" style="font-size:0.9rem;color:var(--text-soft);">Yuklanmoqda...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+    <div class="modal modal-xl">
+      <button class="modal-close" data-close aria-label="Yopish">×</button>
+      <div class="eyebrow">DAVLATLARNI TAQQOSLASH</div>
+      <h2 id="compareTitle">Yonma-yon tahlil</h2>
+      <div class="compare-table-wrap" id="compareTableWrap"></div>
+    </div>
+  </div>
+
+  <!-- Global Quiz Challenge Modal -->
+  <div class="modal-backdrop" id="globalQuizModal" role="dialog" aria-modal="true" aria-labelledby="globalQuizTitle">
+    <div class="modal modal-wide">
+      <button class="modal-close" data-close aria-label="Yopish">×</button>
+      <div class="eyebrow">TEZKOR VIKTORINA</div>
+      <h2 id="globalQuizTitle">Dunyo bilimdoni sinovi</h2>
+      <div id="globalQuizBody"></div>
+    </div>
+  </div>
+
+  <!-- Hidden Admin Modal shell retained for script compatibility (login only via admin.html/login.html) -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal">
+      <button class="modal-close" data-close aria-label="Yopish">×</button>
+      <h2 id="adminTitle">Admin kirishi</h2>
+      <p class="mp-muted">Admin panelga faqat login sahifasi orqali kirish mumkin.</p>
+      <a class="btn btn-primary" href="login.html" style="margin-top:0.8rem;">Login sahifasiga o'tish</a>
+      <div id="adminAuthGate" style="display:none;"></div>
+      <div id="adminAuthedWrap" style="display:none;">
+        <div id="adminKpis"></div>
+        <div id="adminTabs"></div>
+        <div id="adminPanelBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spotlight Quick Search Modal (Ctrl+K) -->
+  <div class="modal-backdrop" id="spotlightModal" role="dialog" aria-modal="true" aria-labelledby="spotlightTitle">
+    <div class="modal modal-wide">
+      <button class="modal-close" data-close aria-label="Yopish">×</button>
+      <div class="eyebrow">TEZKOR QIDIRUV - CTRL + K</div>
+      <h2 id="spotlightTitle" style="margin-bottom:0.65rem;">Davlat, shahar, til yoki World Teacher</h2>
+      <input id="spotlightInput" class="vocab-search" type="search" placeholder="Masalan: Toshkent, Yaponiya, Ingliz tili..." style="width:100%;font-size:1rem;padding:0.8rem 1rem;" />
+      <div id="spotlightResults" class="spotlight-results"></div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="modal modal-wide" style="text-align:center;">
+      <button class="modal-close" data-close aria-label="Yopish">×</button>
+      <h3 id="lightboxTitle" style="margin-bottom:0.75rem;padding-right:2rem;">Rasm</h3>
+      <img id="lightboxImg" alt="" style="max-width:100%;max-height:68vh;border-radius:14px;object-fit:contain;background:var(--bg);" />
+      <p id="lightboxDesc" style="color:var(--text-muted);font-size:0.88rem;margin-top:0.65rem;"></p>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Subscription Checkout Modal -->
+  <div class="modal-backdrop" id="subscribeModal" role="dialog" aria-modal="true" aria-labelledby="subscribeTitle">
+    <div class="modal">
+      <button class="modal-close" data-close aria-label="Yopish">×</button>
+      <div class="eyebrow">WORLD ACADEMY OBUNA</div>
+      <h2 id="subscribeTitle">Obuna uchun buyurtma</h2>
+      <p style="color:var(--text-muted);font-size:0.88rem;margin-top:0.25rem;">
+        Rejani va to'lov usulini tanlang. Agar promo kodingiz bo'lsa kiriting.
+      </p>
+      <form id="subscribeForm" style="margin-top:0.9rem;display:grid;gap:0.75rem;">
+        <label>
+          Tarif rejasi
+          <select id="subPlanSelect" name="plan">
+            <option value="pass">World Academy Pass - 3 000 UZS / oy</option>
+            <option value="pro">Pro Polyglot - 9 000 UZS / oy</option>
+          </select>
+        </label>
+        <label>
+          To'lov usuli
+          <select id="subPaySelect" name="method">
+            <option value="payme">Payme</option>
+            <option value="click">Click</option>
+            <option value="card">Uzcard / Humo</option>
+          </select>
+        </label>
+        <label>
+          Aloqa (email yoki telefon)
+          <input id="subContactInput" name="contact" placeholder="Aloqa ma'lumotingiz" required />
+        </label>
+        <label>
+          Promo kod (ixtiyoriy)
+          <input id="subPromoInput" name="promo" placeholder="Promo kod" />
+        </label>
+        <div id="subSummaryBox" class="fact-pill" style="display:flex;justify-content:space-between;align-items:center;">
+          <span>To'lov summasi:</span>
+          <strong id="subTotalLabel">3 000 UZS / oy</strong>
+        </div>
+        <button class="btn btn-primary btn-full" type="submit">Buyurtma yuborish</button>
+      </form>
+      <div class="form-message" id="subscribeMessage" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Vocabulary & Writing Studio Modal -->
+  <div class="modal-backdrop" id="studioModal" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+    <div class="modal modal-xl">
+      <button class="modal-close" data-close aria-label="Yopish">×</button>
+      <div class="eyebrow">SO'Z BOYLIGI VA YOZISH STUDIYASI</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;padding-right:2.4rem;">
+        <div>
+          <h2 id="studioTitle">So'zlar va Writing Akademiyasi</h2>
+          <p style="color:var(--text-muted);font-size:0.86rem;margin-top:0.2rem;">
+            So'zlar, interaktiv kartochkalar, talaffuz mashqlari va World Teacher yordamida Writing tekshiruvi.
+          </p>
+        </div>
+        <div class="studio-stats-pill" id="studioStatsPill">O'rganilgan: 0 so'z | Writing: 0</div>
+      </div>
+
+      <div class="tabs" id="studioTabs">
+        <button class="active" type="button" data-studio-tab="words">So'zlar banki</button>
+        <button type="button" data-studio-tab="flashcards">Kartochkalar</button>
+        <button type="button" data-studio-tab="wordquiz">So'z testi</button>
+        <button type="button" data-studio-tab="writing">Writing tekshiruvi</button>
+      </div>
+
+      <div id="studioBody"></div>
+    </div>
+  </div>
+
+  <!-- World Teacher Modal -->
+  <div class="modal-backdrop" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+    <div class="modal modal-wide">
+      <button class="modal-close" data-close aria-label="Yopish">×</button>
+      <div class="eyebrow">WORLD TEACHER - OVOZLI VA MATNLI USTOZ</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;padding-right:2.4rem;">
+        <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">
+          <h2 id="aiTitle">World Teacher</h2>
+          <span class="ai-status-badge" id="aiProviderBadge">World Teacher tayyor</span>
+        </div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="aiVoiceCallBtn" type="button">Ovozli suhbat</button>
+          <button class="btn btn-outline btn-sm" id="aiAutoSpeakBtn" type="button" aria-pressed="true">Ovozli javob: Yoqilgan</button>
+          <button class="btn btn-ghost btn-sm" id="aiClearChatBtn" type="button">Yangi suhbat</button>
+        </div>
+      </div>
+
+      <div class="ai-mode-bar" id="aiModeBar">
+        <button class="ai-mode-btn active" type="button" data-ai-mode="tutor">Suhbat</button>
+        <button class="ai-mode-btn" type="button" data-ai-mode="vocab">So'z o'rgatish</button>
+        <button class="ai-mode-btn" type="button" data-ai-mode="writing">Writing tekshiruv</button>
+        <button class="ai-mode-btn" type="button" data-ai-mode="speaking">Talaffuz va Dialog</button>
+        <select id="aiVoiceLangSelect" class="top-select ai-lang-select" aria-label="Ovoz tili">
+          <option value="uz-UZ">O'zbekcha</option>
+          <option value="en-US">English</option>
+          <option value="ru-RU">Русский</option>
+          <option value="tr-TR">Türkçe</option>
+          <option value="auto">Davlat tili</option>
+        </select>
+      </div>
+
+      <div class="ai-voice-stage" id="aiVoiceStage" style="display:none;">
+        <div class="voice-orb" id="aiVoiceOrb"><span>WT</span></div>
+        <div style="flex:1;min-width:180px;">
+          <strong id="aiVoiceStatusTitle">Ovozli suhbat tayyor</strong>
+          <div id="aiVoiceTranscript" style="font-size:0.82rem;color:var(--text-muted);margin-top:0.15rem;">Gapirish uchun mikrofon tugmasini bosing.</div>
+        </div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="aiVoiceListenNowBtn" type="button">Gapirish</button>
+          <button class="btn btn-outline btn-sm" id="aiVoiceStopAllBtn" type="button">To'xtatish</button>
+        </div>
+      </div>
+
+      <div class="ai-chat-wrap">
+        <div class="ai-chips" id="aiQuickChips">
+          <button class="ai-chip" type="button" data-ai-prompt="Menga ingliz tilidan 5 ta foydali sayohat so'zini tarjimasi va misol gapi bilan o'rgat">5 ta yangi so'z</button>
+          <button class="ai-chip" type="button" data-ai-prompt="Kvant kompyuterlari qanday ishlashini sodda qilib tushuntirib ber">Fan va texnologiya</button>
+          <button class="ai-chip" type="button" data-ai-prompt="Turkiya va Italiyani taqqosla">Turkiya vs Italiya</button>
+          <button class="ai-chip" type="button" data-ai-prompt="Menga ingliz tilida qisqa suhbat boshla">Inglizcha dialog</button>
+        </div>
+        <div class="ai-messages" id="aiMessages"></div>
+        <form class="ai-input-row" id="aiForm">
+          <button class="btn btn-outline ai-mic-btn" id="aiMicBtn" type="button" title="Ovoz bilan kiritish">Ovoz</button>
+          <input id="aiInput" type="text" aria-label="World Teacher ga xabar" placeholder="Savolingizni yozing: til, fan, davlatlar, writing..." required />
+          <button class="btn btn-primary" type="submit">Yuborish</button>
+        </form>
+        <details style="font-size:0.78rem;color:var(--text-muted);">
+          <summary style="cursor:pointer;">World Teacher sozlamalari</summary>
+          <div style="display:flex;gap:0.5rem;margin-top:0.5rem;flex-wrap:wrap;align-items:center;">
+            <input id="aiApiKeyInput" type="password" aria-label="Shaxsiy kalit" placeholder="Ixtiyoriy shaxsiy kalit" style="flex:1;min-width:200px;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:0.45rem 0.7rem;border-radius:8px;font-family:inherit;font-size:0.8rem;" />
+            <select id="aiModelSelect" class="top-select" aria-label="Rejimni tanlash" style="font-size:0.78rem;padding:0.4rem 0.6rem;">
+              <option value="llama-3.3-70b-versatile">World Teacher Standard</option>
+              <option value="llama-3.1-8b-instant">World Teacher Fast</option>
+            </select>
+            <button class="btn btn-outline btn-sm" id="aiSaveKeyBtn" type="button">Saqlash</button>
+            <button class="btn btn-ghost btn-sm" id="aiResetKeyBtn" type="button">Standart</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <script src="countries.js"></script>
+  <script src="wa-config.js"></script>
+  <script src="facts-generator.js"></script>
+  <script src="learning-data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Render home paid places showcase + smart search target selector
+    (function () {
+      const { esc, formatUZS } = window.WA_UTILS;
+      const grid = document.getElementById("homePaidPlacesGrid");
+      const scopeEl = document.getElementById("homeSearchScope");
+      const inputEl = document.getElementById("homeSearchInput");
+      const goBtn = document.getElementById("homeSearchGoBtn");
+      const resultsEl = document.getElementById("homeSearchResults");
+
+      async function renderShowcase() {
+        if (!grid) return;
+        const places = await window.WA_STORE.fetchPaidPlaces();
+        grid.innerHTML = places.map((p) => {
+          const timerKey = `place_${p.slug || p.id}`;
+          const botStart = `place_${p.slug || p.id}`;
+          return `
+            <article class="paid-place-card">
+              <div class="paid-place-media">
+                <img src="${esc(p.image_path)}" alt="${esc(p.title)}" loading="lazy" />
+                <span class="paid-place-tag">${esc(p.category)}</span>
+              </div>
+              <div class="paid-place-body">
+                <div class="mp-card-head">
+                  <span class="price-pill paid">${esc(formatUZS(p.price))}</span>
+                  <span class="timer-pill" data-timer-country="${esc(timerKey)}" data-timer-mins="${Number(p.timer_minutes) || 45}">--:--</span>
+                </div>
+                <h3>${esc(p.title)}</h3>
+                <p class="mp-muted">${esc(p.summary)}</p>
+                <div class="mp-card-actions">
+                  <a class="btn btn-primary wa-btn-compact" href="payment.html?place=${encodeURIComponent(p.slug || p.id)}">Sotib olish</a>
+                  <a class="btn tg-btn wa-btn-compact" data-tg-bot data-tg-start="${esc(botStart)}" href="${esc(window.WA_CONFIG.getTelegramBotUrl(botStart))}" target="_blank" rel="noopener noreferrer">Botda</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+        window.WA_UI.bindBotLinks();
+        window.WA_TIMER.startLiveTimers();
+      }
+
+      function renderSmartResults() {
+        if (!resultsEl || !window.WA_SEARCH) return;
+        const q = inputEl.value.trim();
+        const scope = scopeEl.value;
+        if (!q && scope === "all") {
+          resultsEl.innerHTML = "";
+          return;
+        }
+        const items = window.WA_SEARCH.searchSmart(q, scope);
+        if (!items.length) {
+          resultsEl.innerHTML = `<div class="mp-muted" style="font-size:0.84rem;">Mos natija topilmadi.</div>`;
+          return;
+        }
+        resultsEl.innerHTML = items.slice(0, 6).map((it) => `
+          <a class="smart-search-item" href="${esc(it.href)}">
+            <div>
+              <div class="smart-search-type">${esc(it.type)}</div>
+              <strong>${esc(it.title)}</strong>
+              <div class="mp-muted" style="font-size:0.78rem;">${esc(it.sub)}</div>
+            </div>
+            <span class="btn btn-outline wa-btn-compact">Kirish</span>
+          </a>
+        `).join("");
+      }
+
+      inputEl?.addEventListener("input", renderSmartResults);
+      scopeEl?.addEventListener("change", renderSmartResults);
+      goBtn?.addEventListener("click", () => {
+        const items = window.WA_SEARCH.searchSmart(inputEl.value.trim(), scopeEl.value);
+        if (items[0]) window.location.href = items[0].href;
+      });
+      inputEl?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          goBtn.click();
+        }
+      });
+
+      renderShowcase();
+    })();
+  </script>
+</body>
+</html>

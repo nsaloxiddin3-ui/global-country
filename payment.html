@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payme va To'lov — World Academy</title>
+  <meta name="description" content="World Academy pullik davlatlari, pullik joylari va obunalari uchun qulay Payme to'lov sahifasi, promo kod tekshiruvi va xavfsiz karta so'rovi." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#101827" />
+  <meta property="og:title" content="Payme va To'lov — World Academy" />
+  <meta property="og:description" content="Tezkor va qulay Payme to'lov oqimi, promo kod va buyurtma kvitansiyasi." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://subtle-sunburst-ad563f.netlify.app/payment.html" />
+  <meta property="og:image" content="https://subtle-sunburst-ad563f.netlify.app/assets/hero-world.jpg" />
+  <link rel="canonical" href="https://subtle-sunburst-ad563f.netlify.app/payment.html" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/logo_image_BAR.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="multi-page.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "World Academy — Payme To'lov",
+    "url": "https://subtle-sunburst-ad563f.netlify.app/payment.html"
+  }
+  </script>
+</head>
+<body>
+  <header class="wa-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"><img src="assets/logo_image_BAR.png" alt="" /></span>
+      <span class="brand-text">
+        <span class="brand-title">WORLD<span class="brand-light">ACADEMY</span></span>
+        <span class="brand-sub">GLOBAL ATLAS</span>
+      </span>
+    </a>
+    <nav class="wa-nav" id="mainNav" aria-label="Asosiy menyu">
+      <a href="index.html">Bosh sahifa</a>
+      <a href="countries.html">Davlatlar</a>
+      <a href="places.html">Joylar va 200 fakt</a>
+      <a href="add-country.html">Davlat qo'shish</a>
+      <a href="payment.html" class="active">To'lov</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">Biz haqimizda</a>
+      <a href="login.html">Kirish</a>
+    </nav>
+    <div class="wa-header-actions">
+      <a class="btn wa-btn-compact tg-btn hide-md" data-tg-bot data-tg-start="payment" href="https://t.me/world_academy_bot?start=payment" target="_blank" rel="noopener noreferrer">Telegram Bot</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menyu" aria-controls="mainNav" aria-expanded="false">≡</button>
+    </div>
+  </header>
+
+  <main class="mp-main">
+    <section class="mp-hero">
+      <div>
+        <div class="eyebrow">PAYME CHECKOUT</div>
+        <h1>Tez va qulay <span>to'lov</span></h1>
+        <p>Kerakli tarif, pullik davlat yoki pullik joyni tanlang. To'lov usuli sifatida Payme, maskalangan Uzcard/Humo so'rovi yoki Telegram botdan foydalanishingiz mumkin.</p>
+      </div>
+      <a class="btn tg-btn" data-tg-bot data-tg-start="payment" href="https://t.me/world_academy_bot?start=payment" target="_blank" rel="noopener noreferrer">Botda to'lov menyusi</a>
+    </section>
+
+    <div class="pay-steps-bar" aria-label="To'lov bosqichlari">
+      <span class="pay-step-chip active" id="stepChip1">1. Xizmatni tanlash</span>
+      <span class="pay-step-chip active" id="stepChip2">2. To'lov usuli</span>
+      <span class="pay-step-chip" id="stepChip3">3. Tasdiqlash va chek</span>
+    </div>
+
+    <div class="pay-checkout-grid">
+      <section class="mp-form-card" style="max-width:100%;">
+        <div class="mp-notice warn" id="merchantNotice" style="margin-bottom:1rem;">
+          <strong>Haqiqiy karta orqali to'lov qanday ishlaydi:</strong> Xavfsizlik (PCI-DSS) talabi bo'yicha karta raqami va SMS kod rasmiy <strong>Payme</strong> oynasida kiritiladi — buning uchun <code>.env</code> yoki Netlify env ga rasmiy <code>PAYME_MERCHANT_ID</code> va <code>PAYME_SECRET_KEY</code> kiriting. Webhook tayyor: <code>/api/payme</code>.
+        </div>
+
+        <form id="paymentForm" class="mp-form-grid">
+          <label class="mp-field full">
+            1. Nimaga to'lov qilmoqchisiz?
+            <select id="payTargetSelect" name="target"></select>
+          </label>
+
+          <div class="mp-field full">
+            <span>2. To'lov usulini tanlang</span>
+            <div class="pay-methods" id="payMethodCards">
+              <button type="button" class="pay-method-btn active" data-method="payme">
+                <strong>Payme</strong>
+                <small>Eng tez va qulay</small>
+              </button>
+              <button type="button" class="pay-method-btn" data-method="card">
+                <strong>Uzcard / Humo</strong>
+                <small>Maskalangan so'rov</small>
+              </button>
+              <button type="button" class="pay-method-btn" data-method="bot">
+                <strong>Telegram bot</strong>
+                <small>@world_academy_bot</small>
+              </button>
+            </div>
+            <input type="hidden" id="payMethodSelect" name="method" value="payme" />
+          </div>
+
+          <div class="mp-field full" id="cardMaskWrap" hidden>
+            <div class="pay-card-preview">
+              <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#94a3b8;">
+                <span>UZCARD / HUMO</span>
+                <span>Xavfsiz maska</span>
+              </div>
+              <div class="pay-card-preview-num" id="cardPreviewNum">8600 **** **** ****</div>
+              <div style="font-size:0.72rem;color:#94a3b8;">CVV va SMS kod talab qilinmaydi</div>
+            </div>
+            <label class="mp-field" style="margin-top:0.35rem;">
+              Karta raqami (faqat boshi va oxiri saqlanadi)
+              <input id="payCardInput" type="text" inputmode="numeric" maxlength="19" autocomplete="off" placeholder="8600 **** **** 1234" />
+            </label>
+          </div>
+
+          <label class="mp-field">
+            Bog'lanish uchun (ixtiyoriy)
+            <input id="payContact" name="contact" type="text" placeholder="Email yoki username" />
+          </label>
+
+          <label class="mp-field">
+            Promo kod (ixtiyoriy)
+            <div style="display:flex;gap:0.45rem;">
+              <input id="payPromoInput" name="promo" type="text" placeholder="Promo kod" style="flex:1;" />
+              <button type="button" id="applyPromoBtn" class="btn btn-outline wa-btn-compact">Tekshirish</button>
+            </div>
+          </label>
+
+          <div id="promoMsg" class="mp-field full"></div>
+
+          <div class="mp-field full" style="flex-direction:row;gap:0.65rem;flex-wrap:wrap;">
+            <button class="btn btn-payme btn-large" id="paySubmitBtn" type="submit" style="flex:1;min-width:210px;">Payme orqali to'lash</button>
+            <a class="btn tg-btn btn-large" data-tg-bot data-tg-start="payment" href="https://t.me/world_academy_bot?start=payment" target="_blank" rel="noopener noreferrer">Botda davom etish</a>
+          </div>
+        </form>
+
+        <div id="payStatus" style="margin-top:1.15rem;"></div>
+      </section>
+
+      <!-- Live Order Summary Card -->
+      <aside class="pay-summary-card" aria-label="Buyurtma tafsiloti">
+        <div class="pay-summary-media">
+          <img id="sumImage" src="assets/hero-world.jpg" alt="Tanlangan xizmat" />
+        </div>
+        <div class="pay-summary-body">
+          <div class="mp-card-head">
+            <span class="badge" id="sumTypeBadge">Obuna</span>
+            <span class="timer-pill" id="sumTimerPill" hidden>--:--</span>
+          </div>
+          <h3 id="sumTitle" style="margin:0;">World Academy Pass</h3>
+          <p class="mp-muted" id="sumDesc" style="margin:0;">Tanlangan bo'limga to'liq kirish va Telegram orqali tasdiqlash.</p>
+
+          <div class="pay-line">
+            <span>Asl narx</span>
+            <span id="sumOriginal">3 000 UZS</span>
+          </div>
+          <div class="pay-line" id="sumDiscountRow" hidden>
+            <span>Promo chegirma</span>
+            <span id="sumDiscount" style="color:var(--accent);font-weight:700;">-0 UZS</span>
+          </div>
+          <div class="pay-line total">
+            <span>To'lov summasi</span>
+            <span id="payTotalText" style="color:var(--primary);">3 000 UZS</span>
+          </div>
+
+          <div class="mp-notice" style="font-size:0.78rem;display:grid;gap:0.25rem;">
+            <strong>Xavfsizlik kafolati:</strong>
+            <span>- Xom karta raqami va CVV saqlanmaydi</span>
+            <span>- Har bir buyurtma unikal kod oladi</span>
+            <span>- Savollar uchun @world_academy_bot</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="ad-slot ad-slot-footer" data-ad-slot="payment-footer" aria-label="Reklama joyi">
+      Reklama joyi (bo'sh slot)
+    </div>
+  </main>
+
+  <footer class="mp-footer">
+    <div class="mp-footer-grid">
+      <div class="mp-footer-col">
+        <strong>World Academy</strong>
+        <p class="mp-muted">Xavfsiz Payme va Telegram bot to'lov yo'riqnomasi.</p>
+      </div>
+      <div class="mp-footer-col">
+        <strong>Sahifalar</strong>
+        <a href="index.html">Bosh sahifa</a>
+        <a href="countries.html">Davlatlar</a>
+        <a href="places.html">Joylar va 200 fakt</a>
+      </div>
+      <div class="mp-footer-col">
+        <strong>Yordam</strong>
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">Biz haqimizda</a>
+        <a href="login.html">Kirish</a>
+      </div>
+      <div class="mp-footer-col">
+        <strong>Bot va Sozlamalar</strong>
+        <a data-tg-bot data-tg-start="payment" href="https://t.me/world_academy_bot?start=payment" target="_blank" rel="noopener noreferrer">To'lov bot menyusi</a>
+        <button type="button" data-open-settings="1">Sayt sozlamalari</button>
+      </div>
+    </div>
+    <div class="mp-footer-bottom">
+      <span>2026 World Academy.</span>
+      <a href="login.html">Kirish</a>
+    </div>
+  </footer>
+
+  <script src="countries.js"></script>
+  <script src="wa-config.js"></script>
+  <script>
+    (function () {
+      const { esc, formatUZS, maskCardNumber, showToast } = window.WA_UTILS;
+      const targetSel = document.getElementById("payTargetSelect");
+      const methodHidden = document.getElementById("payMethodSelect");
+      const methodBtns = document.querySelectorAll("#payMethodCards .pay-method-btn");
+      const cardWrap = document.getElementById("cardMaskWrap");
+      const cardInput = document.getElementById("payCardInput");
+      const cardPreviewNum = document.getElementById("cardPreviewNum");
+      const promoInput = document.getElementById("payPromoInput");
+      const promoBtn = document.getElementById("applyPromoBtn");
+      const promoMsg = document.getElementById("promoMsg");
+      const submitBtn = document.getElementById("paySubmitBtn");
+      const statusBox = document.getElementById("payStatus");
+      const merchantNotice = document.getElementById("merchantNotice");
+      const form = document.getElementById("paymentForm");
+      const stepChip3 = document.getElementById("stepChip3");
+
+      const sumImage = document.getElementById("sumImage");
+      const sumTypeBadge = document.getElementById("sumTypeBadge");
+      const sumTimerPill = document.getElementById("sumTimerPill");
+      const sumTitle = document.getElementById("sumTitle");
+      const sumDesc = document.getElementById("sumDesc");
+      const sumOriginal = document.getElementById("sumOriginal");
+      const sumDiscountRow = document.getElementById("sumDiscountRow");
+      const sumDiscount = document.getElementById("sumDiscount");
+      const totalText = document.getElementById("payTotalText");
+
+      let activePromo = null;
+      let options = [];
+
+      async function checkHealth() {
+        try {
+          const r = await fetch("/api/health");
+          if (r.ok) {
+            const d = await r.json();
+            if (d.paymeConfigured) {
+              merchantNotice.className = "mp-notice success";
+              merchantNotice.textContent = "Payme Merchant ID faol — tugmani bosganda rasmiy Payme to'lov sahifasi ochiladi.";
+            }
+          }
+        } catch {}
+      }
+
+      async function loadOptions() {
+        const paidCountries = window.WA_STORE.getAllCountries().filter((c) => c.isPaid);
+        const paidPlaces = await window.WA_STORE.fetchPaidPlaces();
+        options = [
+          { value: "plan:pass", type: "plan", id: "pass", badge: "Obuna", img: "assets/hero-world.jpg", desc: "Barcha so'zlar, testlar va 3 tagacha davlatni taqqoslash.", label: "World Academy Pass (oylik) - 3 000 UZS", amount: 3000, name: "World Academy Pass" },
+          { value: "plan:pro", type: "plan", id: "pro", badge: "Obuna", img: "assets/hero-world.jpg", desc: "World Teacher ovozli suhbat va Writing tahlili bilan.", label: "Pro Polyglot + World Teacher - 9 000 UZS", amount: 9000, name: "Pro Polyglot + World Teacher" },
+          ...paidPlaces.map((p) => ({
+            value: `place:${p.slug || p.id}`,
+            type: "place",
+            id: String(p.slug || p.id),
+            badge: "Pullik joy",
+            img: p.image_path || "assets/hero-world.jpg",
+            desc: p.summary || "",
+            label: `Pullik joy: ${p.title} - ${formatUZS(p.price)}`,
+            amount: Number(p.price) || 12000,
+            timerKey: `place_${p.slug || p.id}`,
+            timerMinutes: Number(p.timer_minutes) || 45,
+            name: p.title
+          })),
+          ...paidCountries.map((c) => ({
+            value: `country:${c.id}`,
+            type: "country",
+            id: String(c.id),
+            badge: "Pullik davlat",
+            img: "assets/hero-world.jpg",
+            desc: c.description || "",
+            label: `Davlat: ${c.uzName || c.name} - ${formatUZS(c.price)}`,
+            amount: c.price,
+            timerKey: String(c.id),
+            timerMinutes: c.timerMinutes || 45,
+            name: c.uzName || c.name
+          }))
+        ];
+
+        targetSel.innerHTML = options.map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join("");
+        const params = new URLSearchParams(window.location.search);
+        const cid = params.get("country");
+        const pid = params.get("place");
+        if (pid && options.some((o) => o.value === `place:${pid}`)) targetSel.value = `place:${pid}`;
+        else if (cid && options.some((o) => o.value === `country:${cid}`)) targetSel.value = `country:${cid}`;
+        updateUI();
+      }
+
+      function getCurrentOpt() {
+        return options.find((o) => o.value === targetSel.value) || options[0];
+      }
+
+      function updateUI() {
+        const opt = getCurrentOpt();
+        if (!opt) return;
+        const method = methodHidden.value;
+
+        sumImage.src = opt.img;
+        sumTypeBadge.textContent = opt.badge;
+        sumTitle.textContent = opt.name;
+        sumDesc.textContent = opt.desc;
+        sumOriginal.textContent = formatUZS(opt.amount);
+
+        if (activePromo) {
+          sumDiscountRow.hidden = false;
+          sumDiscount.textContent = `-${formatUZS(activePromo.discount_amount)} (-${activePromo.discount_percent}%)`;
+          totalText.textContent = formatUZS(activePromo.final_amount);
+        } else {
+          sumDiscountRow.hidden = true;
+          totalText.textContent = formatUZS(opt.amount);
+        }
+
+        cardWrap.hidden = method !== "card";
+        submitBtn.textContent =
+          method === "payme" ? `Payme orqali to'lash (${totalText.textContent})` :
+          method === "card" ? `So'rov yuborish (${totalText.textContent})` :
+          "Buyurtma yaratish va botga o'tish";
+
+        if (opt.timerKey) {
+          window.WA_TIMER.ensureTimer(opt.timerKey, opt.timerMinutes);
+          sumTimerPill.hidden = false;
+          sumTimerPill.setAttribute("data-timer-country", opt.timerKey);
+          sumTimerPill.setAttribute("data-timer-mins", String(opt.timerMinutes));
+          window.WA_TIMER.startLiveTimers();
+        } else {
+          sumTimerPill.hidden = true;
+        }
+      }
+
+      methodBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          methodBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          methodHidden.value = btn.dataset.method;
+          updateUI();
+        });
+      });
+
+      cardInput.addEventListener("input", () => {
+        const digits = cardInput.value.replace(/\D/g, "").slice(0, 16);
+        const masked = digits.length >= 8
+          ? `${digits.slice(0, 4)} **** **** ${digits.slice(-4)}`
+          : (digits.replace(/(.{4})/g, "$1 ").trim() || "8600 **** **** ****");
+        cardPreviewNum.textContent = masked;
+      });
+
+      promoBtn.addEventListener("click", async () => {
+        const opt = getCurrentOpt();
+        const code = promoInput.value.trim();
+        if (!code) {
+          activePromo = null;
+          promoMsg.innerHTML = `<div class="mp-notice danger">Iltimos, promo kod kiriting.</div>`;
+          updateUI();
+          return;
+        }
+        const res = await window.WA_STORE.validatePromoCode(code, opt.amount);
+        if (!res.ok) {
+          activePromo = null;
+          promoMsg.innerHTML = `<div class="mp-notice danger">${esc(res.error || "Promo kod yaroqsiz.")}</div>`;
+        } else {
+          activePromo = res;
+          promoMsg.innerHTML = `<div class="mp-notice success">Promo kod qo'llandi: -${res.discount_percent}%${res.free_days ? ` (${res.free_days} kun bepul)` : ""}.</div>`;
+        }
+        updateUI();
+      });
+
+      targetSel.addEventListener("change", () => { activePromo = null; promoMsg.innerHTML = ""; updateUI(); });
+
+      function downloadReceipt(info) {
+        const text = [
+          "WORLD ACADEMY — BUYURTMA KVITANSIYASI",
+          `Buyurtma ID: ${info.orderId}`,
+          `Xizmat: ${info.name}`,
+          `Usul: ${info.method}`,
+          `Summa: ${info.amount}`,
+          info.promo ? `Promo kod: ${info.promo}` : null,
+          info.maskedCard ? `Karta (maska): ${info.maskedCard}` : null,
+          `Sana: ${new Date().toLocaleString("uz-UZ")}`,
+          "Bot: https://t.me/world_academy_bot"
+        ].filter(Boolean).join("\n");
+        const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `world-academy-${info.orderId}.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const opt = getCurrentOpt();
+        const method = methodHidden.value;
+        const contact = document.getElementById("payContact").value.trim();
+        const promo = activePromo ? activePromo.code : promoInput.value.trim().toUpperCase();
+        let maskedCard = "";
+
+        if (method === "card") {
+          maskedCard = maskCardNumber(cardInput.value);
+          cardInput.value = "";
+          cardPreviewNum.textContent = "8600 **** **** ****";
+          if (!maskedCard) {
+            statusBox.innerHTML = `<div class="mp-notice danger">Iltimos, to'g'ri karta raqamini kiriting.</div>`;
+            return;
+          }
+        }
+
+        submitBtn.disabled = true;
+        let orderRes = null;
+        try {
+          const r = await fetch("/api/orders", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              itemType: opt.type,
+              itemId: opt.id,
+              itemName: opt.name,
+              amountNumber: opt.amount,
+              method,
+              maskedCard,
+              contact,
+              promo
+            })
+          });
+          if (r.ok) orderRes = await r.json();
+        } catch {} finally {
+          submitBtn.disabled = false;
+        }
+
+        const orderId = orderRes?.orderId || `WA-${Math.random().toString(16).slice(2, 8).toUpperCase()}`;
+        const finalAmt = orderRes?.finalAmount ?? (activePromo ? activePromo.final_amount : opt.amount);
+        const amountStr = formatUZS(finalAmt);
+
+        window.WA_STORE.recordPaymentRequest({
+          orderId, method, countryId: opt.type === "country" ? Number(opt.id) : null,
+          countryName: opt.name, amount: amountStr, promo, maskedCard, contact, status: "PENDING"
+        });
+
+        if (!orderRes) {
+          await window.sendToTelegram("payment_request", {
+            orderId, item: opt.name, amount: amountStr, promo: promo || "yo'q", method,
+            maskedCard: maskedCard || "yo'q", contact: contact || "kiritilmagan"
+          });
+        }
+
+        stepChip3.classList.add("active");
+        const paymeUrl = orderRes?.paymeUrl || (method === "payme" && finalAmt > 0
+          ? window.WA_CONFIG.getPaymeCheckoutUrl({ amountUzs: finalAmt, orderId, description: opt.name })
+          : null);
+        const botStart = opt.type === "country" ? `country_${opt.id}` : opt.type === "place" ? `place_${opt.id}` : "payment";
+
+        statusBox.innerHTML = `
+          <div class="pay-receipt">
+            <strong style="font-size:1.02rem;color:var(--accent);">Buyurtma yaratildi: ${esc(orderId)}</strong>
+            <div class="pay-line"><span>Xizmat</span><span>${esc(opt.name)}</span></div>
+            <div class="pay-line"><span>Usul</span><span>${esc(method.toUpperCase())}</span></div>
+            ${maskedCard ? `<div class="pay-line"><span>Karta (maska)</span><span>${esc(maskedCard)}</span></div>` : ""}
+            <div class="pay-line"><span>Summa</span><strong>${esc(amountStr)}</strong></div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.35rem;">
+              ${paymeUrl ? `<a class="btn btn-payme wa-btn-compact" href="${esc(paymeUrl)}" target="_blank" rel="noopener noreferrer">Payme sahifasida karta bilan to'lash</a>` : ""}
+              <button type="button" class="btn btn-primary wa-btn-compact" id="checkUnlockBtn">To'lovni tekshirish va ochish</button>
+              <a class="btn tg-btn wa-btn-compact" data-tg-bot data-tg-start="${esc(botStart)}" href="${esc(window.WA_CONFIG.getTelegramBotUrl(botStart))}" target="_blank" rel="noopener noreferrer">Botda tasdiqlash</a>
+              <button type="button" class="btn btn-outline wa-btn-compact" id="copyOrderIdBtn">ID nusxalash</button>
+              <button type="button" class="btn btn-ghost wa-btn-compact" id="dlReceiptBtn">Chek (.txt)</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("checkUnlockBtn").addEventListener("click", async () => {
+          const res = await window.WA_UNLOCK.verifyOrderAndUnlock(orderId, opt.type, opt.id);
+          if (res.ok) {
+            showToast("To'lov tasdiqlandi! Xizmat ochildi.", "success");
+            const backHref = opt.type === "place" ? "places.html#paid-places" : opt.type === "country" ? `places.html?country=${opt.id}` : "countries.html";
+            statusBox.innerHTML += `<div class="mp-notice success" style="margin-top:0.65rem;">Ochilgan! <a href="${esc(backHref)}" style="text-decoration:underline;font-weight:700;">Sahifaga o'tish</a></div>`;
+          } else {
+            showToast(res.error || "Hali tasdiqlanmagan.", "error");
+          }
+        });
+        document.getElementById("copyOrderIdBtn").addEventListener("click", () => {
+          navigator.clipboard?.writeText(orderId).catch(() => {});
+          showToast(`ID nusxalandi: ${orderId}`, "success");
+        });
+        document.getElementById("dlReceiptBtn").addEventListener("click", () => {
+          downloadReceipt({ orderId, name: opt.name, method, amount: amountStr, promo, maskedCard });
+        });
+        window.WA_UI.bindBotLinks();
+        showToast("Buyurtma qabul qilindi.", "success");
+      });
+
+      checkHealth();
+      loadOptions();
+    })();
+  </script>
+</body>
+</html>

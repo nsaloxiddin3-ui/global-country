@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Davlatlar katalogi — Bepul va Pullik darslar | World Academy</title>
+  <meta name="description" content="World Academy davlatlar katalogi: 108+ mamlakat bo'yicha bepul va pullik darslar, tanlab qidirish, mintaqa filtrlari va real vaqt taymeri." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#101827" />
+  <meta property="og:title" content="Davlatlar katalogi — World Academy" />
+  <meta property="og:description" content="Bepul va pullik davlat darslari, narxlar so'mda, jonli taymer va 200 tadan fakt." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://subtle-sunburst-ad563f.netlify.app/countries.html" />
+  <meta property="og:image" content="https://subtle-sunburst-ad563f.netlify.app/assets/hero-world.jpg" />
+  <link rel="canonical" href="https://subtle-sunburst-ad563f.netlify.app/countries.html" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/logo_image_BAR.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="multi-page.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "World Academy Davlatlar Katalogi",
+    "url": "https://subtle-sunburst-ad563f.netlify.app/countries.html",
+    "description": "108+ davlat bo'yicha bepul va pullik darslar katalogi."
+  }
+  </script>
+</head>
+<body>
+  <header class="wa-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"><img src="assets/logo_image_BAR.png" alt="" /></span>
+      <span class="brand-text">
+        <span class="brand-title">WORLD<span class="brand-light">ACADEMY</span></span>
+        <span class="brand-sub">GLOBAL ATLAS</span>
+      </span>
+    </a>
+    <nav class="wa-nav" id="mainNav" aria-label="Asosiy menyu">
+      <a href="index.html">Bosh sahifa</a>
+      <a href="countries.html" class="active">Davlatlar</a>
+      <a href="places.html">Joylar va 200 fakt</a>
+      <a href="add-country.html">Davlat qo'shish</a>
+      <a href="payment.html">To'lov</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">Biz haqimizda</a>
+      <a href="login.html">Kirish</a>
+    </nav>
+    <div class="wa-header-actions">
+      <a class="btn wa-btn-compact tg-btn hide-md" data-tg-bot href="https://t.me/world_academy_bot" target="_blank" rel="noopener noreferrer">Telegram Bot</a>
+      <button class="btn btn-outline wa-btn-compact" type="button" data-download-site="header"><span class="wa-btn-dl-label">Yuklab olish</span></button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menyu" aria-controls="mainNav" aria-expanded="false">≡</button>
+    </div>
+  </header>
+
+  <main class="mp-main">
+    <section class="mp-hero">
+      <div>
+        <div class="eyebrow">DUNYO KATALOGI</div>
+        <h1>Bepul va pullik <span>davlatlar</span></h1>
+        <p>Har bir davlat uchun 200 ta noyob fakt, mashhur joylar va qisqa matnlar. Pullik davlatlarda real vaqt sanaydigan taymer va Payme to'lov oqimi mavjud.</p>
+      </div>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="add-country.html">Yangi davlat qo'shish</a>
+        <a class="btn btn-outline" href="places.html#paid-places">Pullik joylar</a>
+        <a class="btn tg-btn" data-tg-bot href="https://t.me/world_academy_bot" target="_blank" rel="noopener noreferrer">Telegram bot</a>
+      </div>
+    </section>
+
+    <div class="mp-layout-with-ad">
+      <div>
+        <div class="mp-toolbar">
+          <input id="cSearch" type="search" placeholder="Davlat, poytaxt yoki til bo'yicha qidiring..." />
+          <select id="cPriceFilter" aria-label="Narx filtri">
+            <option value="all">Barchasi (Bepul + Pullik)</option>
+            <option value="free">Faqat bepul</option>
+            <option value="paid">Faqat pullik</option>
+          </select>
+          <select id="cRegionFilter" aria-label="Mintaqa filtri">
+            <option value="">Barcha mintaqalar</option>
+            <option value="Osiyo">Osiyo</option>
+            <option value="Yevropa">Yevropa</option>
+            <option value="Afrika">Afrika</option>
+            <option value="Shimoliy Amerika">Shimoliy Amerika</option>
+            <option value="Janubiy Amerika">Janubiy Amerika</option>
+            <option value="Okeaniya">Okeaniya</option>
+          </select>
+          <span id="cCount" class="mp-muted" style="font-weight:700;"></span>
+        </div>
+
+        <div class="mp-grid" id="cGrid"></div>
+        <div style="text-align:center;margin-top:1.2rem;">
+          <button id="cShowMore" class="btn btn-outline" type="button" hidden>Yana 24 tasini ko'rsatish</button>
+        </div>
+      </div>
+
+      <aside class="ad-slot ad-slot-sidebar" data-ad-slot="countries-sidebar" aria-label="Reklama joyi">
+        Reklama joyi (bo'sh slot)
+      </aside>
+    </div>
+
+    <div class="ad-slot ad-slot-footer" data-ad-slot="countries-footer" aria-label="Reklama joyi">
+      Reklama joyi (bo'sh slot)
+    </div>
+  </main>
+
+  <footer class="mp-footer">
+    <div class="mp-footer-grid">
+      <div class="mp-footer-col">
+        <strong>World Academy</strong>
+        <p class="mp-muted">108+ davlat, pullik joylar, 200 tadan fakt va qulay o'quv platformasi.</p>
+      </div>
+      <div class="mp-footer-col">
+        <strong>Sahifalar</strong>
+        <a href="index.html">Bosh sahifa</a>
+        <a href="countries.html">Davlatlar katalogi</a>
+        <a href="places.html">Joylar va 200 fakt</a>
+        <a href="add-country.html">Yangi davlat qo'shish</a>
+      </div>
+      <div class="mp-footer-col">
+        <strong>Yordam va To'lov</strong>
+        <a href="payment.html">Payme va Karta to'lov</a>
+        <a href="faq.html">Savol-javoblar (FAQ)</a>
+        <a href="about.html">Biz haqimizda</a>
+        <a href="login.html">Kirish / Ro'yxatdan o'tish</a>
+      </div>
+      <div class="mp-footer-col">
+        <strong>Ilova va Bot</strong>
+        <a data-tg-bot href="https://t.me/world_academy_bot" target="_blank" rel="noopener noreferrer">Telegram botga o'tish</a>
+        <button type="button" data-download-site="footer">World Academy saytini yuklab olish</button>
+      </div>
+    </div>
+    <div class="mp-footer-bottom">
+      <span>2026 World Academy. Barcha huquqlar himoyalangan.</span>
+      <span id="cSummaryFooter"></span>
+    </div>
+  </footer>
+
+  <script src="countries.js"></script>
+  <script src="wa-config.js"></script>
+  <script src="facts-generator.js"></script>
+  <script>
+    (function () {
+      const grid = document.getElementById("cGrid");
+      const searchEl = document.getElementById("cSearch");
+      const priceEl = document.getElementById("cPriceFilter");
+      const regionEl = document.getElementById("cRegionFilter");
+      const countEl = document.getElementById("cCount");
+      const moreBtn = document.getElementById("cShowMore");
+      const summaryFooter = document.getElementById("cSummaryFooter");
+      const { esc, formatUZS, renderFlagImg } = window.WA_UTILS;
+
+      let limit = 24;
+
+      function getFiltered() {
+        const all = window.WA_STORE.getAllCountries();
+        const q = searchEl.value.trim().toLowerCase();
+        const pf = priceEl.value;
+        const rf = regionEl.value;
+        return all.filter((c) => {
+          const okQ = !q || `${c.name} ${c.uzName} ${c.capital} ${c.lang} ${c.region}`.toLowerCase().includes(q);
+          const okP = pf === "all" || (pf === "paid" && c.isPaid) || (pf === "free" && !c.isPaid);
+          const okR = !rf || c.region.includes(rf);
+          return okQ && okP && okR;
+        });
+      }
+
+      function render() {
+        const all = window.WA_STORE.getAllCountries();
+        const paidCount = all.filter((c) => c.isPaid).length;
+        const freeCount = all.length - paidCount;
+        if (summaryFooter) summaryFooter.textContent = `Jami: ${all.length} | Bepul: ${freeCount} | Pullik: ${paidCount}`;
+
+        const list = getFiltered();
+        countEl.textContent = `${list.length} ta davlat`;
+        const slice = list.slice(0, limit);
+        moreBtn.hidden = list.length <= limit;
+        moreBtn.textContent = `Yana ${Math.min(24, list.length - limit)} tasini ko'rsatish`;
+
+        if (!slice.length) {
+          grid.innerHTML = `<div class="mp-notice" style="grid-column:1/-1;">Mos davlat topilmadi. Filtrni o'zgartiring.</div>`;
+          return;
+        }
+
+        grid.innerHTML = slice.map((c) => {
+          const paidBadge = c.isPaid
+            ? `<span class="price-pill paid">${esc(formatUZS(c.price))}</span>`
+            : `<span class="price-pill free">Bepul</span>`;
+          const timerHtml = c.isPaid
+            ? `<span class="timer-pill" data-timer-country="${c.id}" data-timer-mins="${c.timerMinutes || 45}">--:--</span>`
+            : "";
+          return `
+            <article class="mp-card">
+              <div class="mp-card-head">
+                ${paidBadge}
+                ${timerHtml}
+              </div>
+              <div class="mp-flag-title">
+                ${renderFlagImg(c, 80)}
+                <div>
+                  <h3>${esc(c.uzName || c.name)}</h3>
+                  <div class="mp-muted">${esc(c.name)} - ${esc(c.capital)}</div>
+                </div>
+              </div>
+              <p class="mp-muted">${esc(c.description)}</p>
+              <div class="mp-muted" style="font-size:0.78rem;">Mintaqa: ${esc(c.region)} | Til: ${esc(c.lang)} | 200 fakt</div>
+              <div class="mp-card-actions">
+                <a class="btn btn-primary wa-btn-compact" href="places.html?country=${c.id}">Joylar va 200 fakt</a>
+                ${c.isPaid ? `<a class="btn btn-outline wa-btn-compact" href="payment.html?country=${c.id}" data-start-timer="${c.id}" data-timer-m="${c.timerMinutes || 45}">Payme to'lov</a>` : ""}
+                <a class="btn tg-btn wa-btn-compact" data-tg-bot data-tg-start="country_${c.id}" href="${esc(window.WA_CONFIG.getTelegramBotUrl(`country_${c.id}`))}" target="_blank" rel="noopener noreferrer">Bot</a>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-start-timer]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            window.WA_TIMER.ensureTimer(btn.dataset.startTimer, Number(btn.dataset.timerM) || 45);
+          });
+        });
+
+        window.WA_UI.bindBotLinks();
+        window.WA_TIMER.startLiveTimers();
+      }
+
+      searchEl.addEventListener("input", () => { limit = 24; render(); });
+      priceEl.addEventListener("change", () => { limit = 24; render(); });
+      regionEl.addEventListener("change", () => { limit = 24; render(); });
+      moreBtn.addEventListener("click", () => { limit += 24; render(); });
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kirish va Ro'yxatdan o'tish — World Academy</title>
+  <meta name="description" content="World Academy hisobiga kirish yoki yangi hisob yaratish. Administratorlar ham ushbu login orqali kiradi." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#101827" />
+  <meta property="og:title" content="Kirish / Ro'yxatdan o'tish — World Academy" />
+  <meta property="og:description" content="World Academy akkauntiga kirish yoki ro'yxatdan o'tish." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://subtle-sunburst-ad563f.netlify.app/login.html" />
+  <meta property="og:image" content="https://subtle-sunburst-ad563f.netlify.app/assets/hero-world.jpg" />
+  <link rel="canonical" href="https://subtle-sunburst-ad563f.netlify.app/login.html" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/logo_image_BAR.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="multi-page.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "World Academy — Kirish",
+    "url": "https://subtle-sunburst-ad563f.netlify.app/login.html"
+  }
+  </script>
+</head>
+<body>
+  <header class="wa-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"><img src="assets/logo_image_BAR.png" alt="" /></span>
+      <span class="brand-text">
+        <span class="brand-title">WORLD<span class="brand-light">ACADEMY</span></span>
+        <span class="brand-sub">GLOBAL ATLAS</span>
+      </span>
+    </a>
+    <nav class="wa-nav" id="mainNav" aria-label="Asosiy menyu">
+      <a href="index.html">Bosh sahifa</a>
+      <a href="countries.html">Davlatlar</a>
+      <a href="places.html">Joylar va 200 fakt</a>
+      <a href="add-country.html">Davlat qo'shish</a>
+      <a href="payment.html">To'lov</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">Biz haqimizda</a>
+      <a href="login.html" class="active">Kirish</a>
+    </nav>
+    <div class="wa-header-actions">
+      <a class="btn wa-btn-compact tg-btn hide-md" data-tg-bot href="https://t.me/world_academy_bot" target="_blank" rel="noopener noreferrer">Telegram Bot</a>
+      <button class="btn btn-outline wa-btn-compact" type="button" data-download-site="header"><span class="wa-btn-dl-label">Yuklab olish</span></button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menyu" aria-controls="mainNav" aria-expanded="false">≡</button>
+    </div>
+  </header>
+
+  <main class="mp-main">
+    <section class="login-shell">
+      <div class="login-visual">
+        <img src="assets/place-registan.jpg" alt="World Academy kirish" />
+        <div class="login-visual-overlay">
+          <div class="entrance-eyebrow" style="margin-bottom:0.2rem;width:fit-content;">World Academy</div>
+          <h2>Xush kelibsiz</h2>
+          <p>108+ davlat, pullik joylar, 200 tadan fakt va World Teacher bitta qulay hisobda.</p>
+        </div>
+      </div>
+
+      <div class="login-panel">
+        <h1 style="font-size:1.65rem;margin:0 0 0.35rem;">Hisobga kirish</h1>
+        <p class="mp-muted" style="margin:0 0 1.1rem;">Foydalanuvchilar ham, administratorlar ham shu yerdan login va parol bilan kiradi.</p>
+
+        <div id="activeUserBox" style="margin-bottom:1rem;"></div>
+
+        <div class="pill-tabs" id="authTabs">
+          <button type="button" data-mode="login" class="active">Kirish</button>
+          <button type="button" data-mode="register">Ro'yxatdan o'tish</button>
+        </div>
+
+        <form id="pageAuthForm" class="mp-form-grid" autocomplete="off">
+          <label class="mp-field full" id="regNameWrap" hidden>
+            Ismingiz
+            <input name="name" type="text" placeholder="Ismingizni kiriting" />
+          </label>
+          <label class="mp-field full">
+            Login yoki email *
+            <input name="email" type="text" required placeholder="Login yoki email" />
+          </label>
+          <label class="mp-field full">
+            Parol *
+            <input name="password" type="password" minlength="6" required placeholder="Parol" />
+          </label>
+          <div class="mp-field full" style="flex-direction:row;gap:0.6rem;flex-wrap:wrap;">
+            <button class="btn btn-primary" type="submit" id="authSubmitBtn">Kirish</button>
+            <a class="btn tg-btn" data-tg-bot href="https://t.me/world_academy_bot" target="_blank" rel="noopener noreferrer">Telegram bot</a>
+          </div>
+        </form>
+        <div id="pageAuthStatus" style="margin-top:0.9rem;"></div>
+      </div>
+    </section>
+
+    <div class="ad-slot ad-slot-footer" data-ad-slot="login-footer" aria-label="Reklama joyi">
+      Reklama joyi (bo'sh slot)
+    </div>
+  </main>
+
+  <footer class="mp-footer">
+    <div class="mp-footer-grid">
+      <div class="mp-footer-col"><strong>World Academy</strong><p class="mp-muted">Xavfsiz kirish sahifasi.</p></div>
+      <div class="mp-footer-col"><strong>Sahifalar</strong><a href="index.html">Bosh sahifa</a><a href="countries.html">Davlatlar</a><a href="places.html">Joylar va 200 fakt</a></div>
+      <div class="mp-footer-col"><strong>Yordam</strong><a href="faq.html">FAQ</a><a href="about.html">Biz haqimizda</a><a href="payment.html">To'lov</a></div>
+      <div class="mp-footer-col"><strong>Bot</strong><a data-tg-bot href="https://t.me/world_academy_bot" target="_blank" rel="noopener noreferrer">Telegram bot</a><button type="button" data-download-site="footer">Saytni yuklab olish</button></div>
+    </div>
+    <div class="mp-footer-bottom"><span>2026 World Academy.</span><a href="index.html">Bosh sahifa</a></div>
+  </footer>
+
+  <script src="countries.js"></script>
+  <script src="wa-config.js"></script>
+  <script>
+    (function () {
+      const { esc, showToast, readJson } = window.WA_UTILS;
+      const tabs = document.querySelectorAll("#authTabs button");
+      const nameWrap = document.getElementById("regNameWrap");
+      const submitBtn = document.getElementById("authSubmitBtn");
+      const form = document.getElementById("pageAuthForm");
+      const statusBox = document.getElementById("pageAuthStatus");
+      const activeBox = document.getElementById("activeUserBox");
+
+      let mode = "login";
+      const DEFAULT_ADM_PWD = ["9353", "9353"].join("");
+
+      function renderActiveUser() {
+        const user = window.WA_STORE.getCurrentUser();
+        if (!user) { activeBox.innerHTML = ""; return; }
+        activeBox.innerHTML = `
+          <div class="mp-notice success" style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <span>Faol hisob: <strong>${esc(user.name || "Foydalanuvchi")}</strong></span>
+            <div style="display:flex;gap:0.4rem;">
+              ${window.WA_STORE.isAdminAuthed() ? `<a class="btn btn-primary wa-btn-compact" href="admin.html">Admin panel</a>` : ""}
+              <button id="pageLogoutBtn" class="btn btn-outline wa-btn-compact" type="button">Chiqish</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("pageLogoutBtn").addEventListener("click", () => {
+          window.sendToTelegram("auth_logout", { login: user.email || "user" });
+          window.WA_STORE.setCurrentUser(null);
+          window.WA_STORE.setAdminAuthed(false);
+          renderActiveUser();
+          showToast("Hisobdan chiqdingiz.");
+        });
+      }
+
+      tabs.forEach((btn) => btn.addEventListener("click", () => {
+        mode = btn.dataset.mode;
+        tabs.forEach((b) => b.classList.toggle("active", b === btn));
+        nameWrap.hidden = mode !== "register";
+        submitBtn.textContent = mode === "register" ? "Hisob yaratish" : "Kirish";
+        statusBox.innerHTML = "";
+      }));
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fd = Object.fromEntries(new FormData(form).entries());
+        const login = String(fd.email || "").trim();
+        const displayName = mode === "register" ? (String(fd.name || "").trim() || "Foydalanuvchi") : login;
+        const password = String(fd.password || "");
+
+        // 1. Try Python SQLite API first (routes admins straight to admin.html!)
+        try {
+          const endpoint = mode === "register" ? "/api/register" : "/api/login";
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name: displayName, email: login, password })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.ok && data.user) {
+              window.WA_STORE.setCurrentUser(data.user);
+              if (data.user.isAdmin) {
+                window.WA_STORE.setAdminAuthed(true);
+                window.WA_STORE.setAdminToken(data.token || "");
+                window.location.href = "admin.html";
+                return;
+              }
+              statusBox.innerHTML = `<div class="mp-notice success">Tizimga kirdingiz. <a href="countries.html" style="text-decoration:underline;">Davlatlar katalogi</a></div>`;
+              renderActiveUser();
+              return;
+            }
+          } else if (res.status === 401 || res.status === 409) {
+            const d = await res.json().catch(() => ({}));
+            statusBox.innerHTML = `<div class="mp-notice danger">${esc(d.error || "Login yoki parol noto'g'ri.")}</div>`;
+            return;
+          }
+        } catch {}
+
+        // 2. Fallback for static Netlify hosting
+        if (mode === "login") {
+          const localAdmins = readJson(window.WA_CONFIG.KEYS.adminsLocal, [{ username: "admin", pass: DEFAULT_ADM_PWD, role: "superadmin" }]);
+          const adm = localAdmins.find((a) => a.username.toLowerCase() === login.toLowerCase() && a.pass === password);
+          if (adm) {
+            window.WA_STORE.setAdminAuthed(true);
+            window.WA_STORE.setCurrentUser({ name: adm.username, email: adm.username, role: adm.role, isAdmin: true });
+            await window.sendToTelegram("admin_login", { login: adm.username, via: "login.html" });
+            window.location.href = "admin.html";
+            return;
+          }
+        }
+
+        const userObj = { name: displayName, email: login, role: "user", createdAt: new Date().toISOString() };
+        window.WA_STORE.setCurrentUser(userObj);
+        await window.sendToTelegram(mode === "register" ? "auth_register" : "auth_login", { name: displayName, login });
+        statusBox.innerHTML = `<div class="mp-notice success">${mode === "register" ? "Ro'yxatdan o'tish" : "Kirish"} muvaffaqiyatli. <a href="countries.html" style="text-decoration:underline;">Davlatlar katalogi</a></div>`;
+        form.reset();
+        renderActiveUser();
+      });
+
+      renderActiveUser();
+    })();
+  </script>
+</body>
+</html>
